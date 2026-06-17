@@ -1,0 +1,5236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mutuya Abdullah Savings & Loan Services - LMS</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js">
+</head>
+<body>
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal active">
+        <div class="modal-content login-form">
+            <div class="login-header">
+                <div class="logo-section">
+                    <i class="fas fa-university"></i>
+                    <h1>Mutuya Abdullah</h1>
+                    <p>Savings & Loan Services</p>
+                </div>
+            </div>
+            <form id="loginForm" class="form">
+                <div class="form-group">
+                    <label for="loginEmail">Email or Username</label>
+                    <input type="text" id="loginEmail" required placeholder="Enter email or username">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required placeholder="Enter password">
+                </div>
+                <div class="form-group">
+                    <label for="loginRole">Login As</label>
+                    <select id="loginRole" required>
+                        <option value="">Select Role</option>
+                        <option value="admin">Administrator</option>
+                        <option value="staff">Staff</option>
+                        <option value="borrower">Borrower/Customer</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-block">Login</button>
+                </div>
+                <div class="login-footer">
+                    <a href="#" id="forgotPasswordLink">Forgot Password?</a>
+                    <span>|</span>
+                    <a href="#" id="registerLink">New Member? Register</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div id="registrationModal" class="modal">
+        <div class="modal-content registration-form">
+            <div class="modal-header">
+                <h2>Member Registration</h2>
+                <button type="button" class="close-btn" onclick="closeModal('registrationModal')">&times;</button>
+            </div>
+            <form id="registrationForm" class="form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="regFirstName">First Name *</label>
+                        <input type="text" id="regFirstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regLastName">Last Name *</label>
+                        <input type="text" id="regLastName" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email *</label>
+                    <input type="email" id="regEmail" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="regPhone">Phone Number *</label>
+                        <input type="tel" id="regPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="regIDNumber">National ID *</label>
+                        <input type="text" id="regIDNumber" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Password *</label>
+                    <input type="password" id="regPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="regConfirmPassword">Confirm Password *</label>
+                    <input type="password" id="regConfirmPassword" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Register</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('registrationModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Password Reset Modal -->
+    <div id="passwordResetModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Reset Password</h2>
+                <button type="button" class="close-btn" onclick="closeModal('passwordResetModal')">&times;</button>
+            </div>
+            <form id="passwordResetForm" class="form">
+                <div class="form-group">
+                    <label for="resetEmail">Email Address *</label>
+                    <input type="email" id="resetEmail" required>
+                </div>
+                <div class="form-group">
+                    <p class="info-text">We will send you a password reset link via email.</p>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Send Reset Link</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('passwordResetModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="mainDashboard" class="dashboard" style="display: none;">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-university"></i>
+                    <span>Mutuya Abdullah</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <ul id="navMenu" class="nav-menu">
+                    <!-- Navigation items will be populated based on user role -->
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <div class="topbar">
+                <div class="topbar-left">
+                    <button class="btn-sidebar-toggle" onclick="toggleSidebar()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="breadcrumb" id="breadcrumb"></div>
+                </div>
+                <div class="topbar-right">
+                    <div class="search-bar">
+                        <input type="text" id="globalSearch" placeholder="Search...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <button class="btn-icon" id="notificationBtn" onclick="toggleNotifications()">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge" id="notificationBadge">0</span>
+                    </button>
+                    <div class="user-profile">
+                        <img id="userProfileImg" src="https://via.placeholder.com/40" alt="User">
+                        <div class="profile-menu">
+                            <button onclick="toggleProfileMenu()">
+                                <span id="userName">User</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="profile-dropdown" id="profileDropdown">
+                                <a href="#" onclick="showProfile()"><i class="fas fa-user"></i> My Profile</a>
+                                <a href="#" onclick="showSettings()"><i class="fas fa-cog"></i> Settings</a>
+                                <a href="#" onclick="togglePasswordModal()"><i class="fas fa-key"></i> Change Password</a>
+                                <hr>
+                                <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notification Panel -->
+            <div id="notificationPanel" class="notification-panel">
+                <div class="notification-header">
+                    <h3>Notifications</h3>
+                    <button class="close-btn" onclick="toggleNotifications()">&times;</button>
+                </div>
+                <div id="notificationList" class="notification-list">
+                    <!-- Notifications will be populated here -->
+                </div>
+            </div>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Dashboard Page -->
+                <div id="dashboardPage" class="page-section active">
+                    <div class="page-header">
+                        <h1>Dashboard</h1>
+                        <div class="header-actions">
+                            <button class="btn btn-secondary" onclick="printDashboard()"><i class="fas fa-print"></i> Print</button>
+                            <button class="btn btn-secondary" onclick="exportDashboard()"><i class="fas fa-download"></i> Export</button>
+                        </div>
+                    </div>
+
+                    <!-- Admin/Staff Dashboard -->
+                    <div id="adminDashboard" style="display: none;">
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>Total Members</h3>
+                                    <p class="stat-value" id="totalMembers">0</p>
+                                    <small id="membersChange">+0 this month</small>
+                                </div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                                    <i class="fas fa-hand-holding-usd"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>Active Loans</h3>
+                                    <p class="stat-value" id="activeLoans">0</p>
+                                    <small id="loansChange">+0 this month</small>
+                                </div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                                    <i class="fas fa-piggy-bank"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>Total Savings</h3>
+                                    <p class="stat-value" id="totalSavings">UGX 0</p>
+                                    <small id="savingsChange">+UGX 0 this month</small>
+                                </div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                                    <i class="fas fa-receipt"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>Total Repayments</h3>
+                                    <p class="stat-value" id="totalRepayments">UGX 0</p>
+                                    <small id="repaymentsChange">+UGX 0 this month</small>
+                                </div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>Total Penalties</h3>
+                                    <p class="stat-value" id="totalPenalties">UGX 0</p>
+                                    <small id="penaltiesChange">+UGX 0 this month</small>
+                                </div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-icon" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>Outstanding Balance</h3>
+                                    <p class="stat-value" id="outstandingBalance">UGX 0</p>
+                                    <small id="balanceChange">-UGX 0 this month</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="charts-row">
+                            <div class="chart-container">
+                                <h3>Loan Status Distribution</h3>
+                                <canvas id="loanStatusChart"></canvas>
+                            </div>
+                            <div class="chart-container">
+                                <h3>Monthly Repayments</h3>
+                                <canvas id="repaymentsChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="recent-transactions">
+                            <h3>Recent Transactions</h3>
+                            <div class="table-responsive">
+                                <table id="recentTransactionsTable" class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Member</th>
+                                            <th>Type</th>
+                                            <th>Amount</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Populated by JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Borrower Dashboard -->
+                    <div id="borrowerDashboard" style="display: none;">
+                        <div class="borrower-stats">
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-university"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>My Loans</h3>
+                                    <p class="stat-value" id="myLoansCount">0</p>
+                                </div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-piggy-bank"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>My Savings</h3>
+                                    <p class="stat-value" id="mySavingsBalance">KES 0</p>
+                                </div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>Next Payment Due</h3>
+                                    <p class="stat-value" id="nextPaymentDue">N/A</p>
+                                </div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-coins"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>Amount Due</h3>
+                                    <p class="stat-value" id="amountDue">KES 0</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="borrower-actions">
+                            <button class="action-btn" onclick="showLoanApplication()">
+                                <i class="fas fa-plus"></i>
+                                <span>Apply for Loan</span>
+                            </button>
+                            <button class="action-btn" onclick="showMakePayment()">
+                                <i class="fas fa-credit-card"></i>
+                                <span>Make Payment</span>
+                            </button>
+                            <button class="action-btn" onclick="showSavingsDeposit()">
+                                <i class="fas fa-arrow-down"></i>
+                                <span>Deposit Savings</span>
+                            </button>
+                            <button class="action-btn" onclick="showSavingsWithdrawal()">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>Withdraw Savings</span>
+                            </button>
+                        </div>
+
+                        <div class="borrower-loans">
+                            <h3>My Active Loans</h3>
+                            <div id="borrowerLoansContainer" class="loans-grid">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Borrower Management Page -->
+                <div id="borrowerManagementPage" class="page-section">
+                    <div class="page-header">
+                        <h1>Borrower Management</h1>
+                        <div class="header-actions">
+                            <button class="btn btn-primary" onclick="showAddBorrowerForm()">
+                                <i class="fas fa-plus"></i> Add New Borrower
+                            </button>
+                            <button class="btn btn-secondary" onclick="exportBorrowers()">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="filters">
+                        <input type="text" id="borrowerSearch" placeholder="Search by name, email, or ID...">
+                        <select id="borrowerFilter">
+                            <option value="">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        		<option value="suspended">Suspended</option>
+                        </select>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table id="borrowerTable" class="table">
+                            <thead>
+                                <tr>
+                                    <th>Member ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Savings</th>
+                                    <th>Active Loans</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="borrowerTableBody">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            		<!-- Loan Application Page -->
+                <div id="loanApplicationPage" class="page-section">
+                    <div class="page-header">
+                        <h1>Loan Applications</h1>
+                        <div class="header-actions">
+                            <button class="btn btn-primary" onclick="showLoanApplicationForm()">
+                                <i class="fas fa-plus"></i> New Application
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="filters">
+                        <select id="loanApplicationStatusFilter">
+                            <option value="">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="approved">Approved</option>
+                            <option value="rejected">Rejected</option>
+                            <option value="disbursed">Disbursed</option>
+                        </select>
+                        <input type="date" id="loanApplicationDateFilter">
+                    </div>
+
+                       <div class="table-responsive">
+                        <table id="loanApplicationTable" class="table">
+                            <thead>
+                                <tr>
+                                    <th>Application ID</th>
+                                    <th>Member</th>
+                                    <th>Amount</th>
+                                    <th>Term (Months)</th>
+                                    <th>Purpose</th>
+                                    <th>Status</th>
+                                    <th>Applied Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="loanApplicationTableBody">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            		<!-- Loan Approval Page -->
+                <div id="loanApprovalPage" class="page-section">
+                    <div class="page-header">
+                        <h1>Loan Approval</h1>
+                    </div>
+
+                    <div class="approval-layout">
+                        <div id="loanApprovalForm" class="form-container">
+                            <!-- Loan details for approval will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loan Disbursement Page -->
+                <div id="loanDisbursementPage" class="page-section">
+                    <div class="page-header">
+                        <h1>Loan Disbursement</h1>
+                    </div>
+
+                    <div class="filters">
+                        <select id="disbursementStatusFilter">
+                            <option value="">All Status</option>
+                            <option value="pending">Pending Disbursement</option>
+                            <option value="disbursed">Disbursed</option>
+                        </select>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table id="disbursementTable" class="table">
+                            <thead>
+                                <tr>
+                                    <th>Loan ID</th>
+                                    <th>Member</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Approved Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="disbursementTableBody">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    		</div>
+                </div>
+
+                <!-- Repayment Management Page -->
+                <div id="repaymentPage" class="page-section">
+                    <div class="page-header">
+                        <h1>Repayment Management</h1>
+                        <div class="header-actions">
+                            <button class="btn btn-primary" onclick="showRecordRepaymentForm()">
+                                <i class="fas fa-plus"></i> Record Repayment
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="filters">
+                        <input type="text" id="repaymentSearch" placeholder="Search by member or loan ID...">
+                        <select id="repaymentStatusFilter">
+                            <option value="">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="partial">Partially Paid</option>
+                            <option value="paid">Paid</option>
+                        </select>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table id="repaymentTable" class="table">
+                            <thead>
+                                <tr>
+                                    <th>Loan ID</th>
+                                    <th>Member</th>
+                                    <th>Loan Amount</th>
+                                    <th>Paid Amount</th>
+                                    <th>Outstanding</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="repaymentTableBody">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            		<!-- Savings Management Page -->
+                <div id="savingsPage" class="page-section">
+                    <div class="page-header">
+                        <h1>Savings Management</h1>
+                        <div class="header-actions">
+                            <button class="btn btn-primary" onclick="showRecordSavingsForm('deposit')">
+                                <i class="fas fa-arrow-down"></i> Record Deposit
+                            </button>
+                            <button class="btn btn-secondary" onclick="showRecordSavingsForm('withdrawal')">
+                                <i class="fas fa-arrow-up"></i> Record Withdrawal
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="filters">
+                        <input type="text" id="savingsSearch" placeholder="Search by member...">
+                        <select id="savingsTransactionFilter">
+                            <option value="">All Transactions</option>
+                            <option value="deposit">Deposits</option>
+                            <option value="withdrawal">Withdrawals</option>
+                        </select>
+                    </div>
+<div class="table-responsive">
+                        <table id="savingsTable" class="table">
+                            <thead>
+                                <tr>
+                                    <th>Member</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Balance</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="savingsTableBody">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            		<!-- Interest Management Page -->
+                <div id="interestPage" class="page-section">
+                    <div class="page-header">
+                        <h1>Interest Management</h1>
+                    </div>
+
+                    <div class="interest-settings">
+                        <div class="settings-card">
+                            <h3>Interest Configuration</h3>
+                            <form id="interestConfigForm" class="form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="interestType">Interest Type</label>
+                                        <select id="interestType" required>
+                                            <option value="fixed">Fixed Interest</option>
+                                            <option value="reducing_balance">Reducing Balance</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="interestRate">Interest Rate (%)</label>
+                                        <input type="number" id="interestRate" step="0.01" required>
+                                    </div>
+                                </div>
+                            		<button type="submit" class="btn btn-primary">Update Interest Configuration</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="filters">
+                        <input type="text" id="interestSearch" placeholder="Search by member...">
+                        <input type="month" id="interestMonthFilter">
+                    </div>
+
+                    <div class="table-responsive">
+                        <table id="interestTable" class="table">
+                            <thead>
+                                <tr>
+                                    <th>Member</th>
+                                    <th>Loan ID</th>
+                                    <th>Principal</th>
+                                    <th>Interest Rate</th>
+                                    <th>Interest Amount</th>
+                                    <th>Period</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="interestTableBody">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Penalty Management Page -->
+                <div id="penaltyPage" class="page-section">
+                    <div class="page-header">
+                        <h1>Penalty Management</h1>
+                    </div>
+
+                    <div class="penalty-settings">
+                        <div class="settings-card">
+                            <h3>Penalty Configuration</h3>
+                            <form id="penaltyConfigForm" class="form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="penaltyType">Penalty Type</label>
+                                        <select id="penaltyType" required>
+                                            <option value="fixed">Fixed Amount</option>
+                                            <option value="percentage">Percentage of Outstanding</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="penaltyValue">Penalty Value</label>
+                                        <input type="number" id="penaltyValue" step="0.01" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="daysOverdue">Days Overdue to Trigger Penalty</label>
+                                    <input type="number" id="daysOverdue" value="7" required>
+                                </div>
+                            		<button type="submit" class="btn btn-primary">Update Penalty Configuration</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="filters">
+                        <input type="text" id="penaltySearch" placeholder="Search by member...">
+                    </div>
+
+                    <div class="table-responsive">
+                        <table id="penaltyTable" class="table">
+                            <thead>
+                                <tr>
+                                    <th>Member</th>
+                                    <th>Loan ID</th>
+                                    <th>Outstanding Amount</th>
+                                    <th>Days Overdue</th>
+                                    <th>Penalty Amount</th>
+                                    <th>Date Applied</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="penaltyTableBody">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Guarantor Management Page -->
+                <div id="guarantorPage" class="page-section">
+                    <div class="page-header">
+                        <h1>Guarantor Management</h1>
+                        <div class="header-actions">
+                            <button class="btn btn-primary" onclick="showAddGuarantorForm()">
+                                <i class="fas fa-plus"></i> Add Guarantor
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="filters">
+                        <input type="text" id="guarantorSearch" placeholder="Search by name or member...">
+                    </div>
+
+                    <div class="table-responsive">
+                        <table id="guarantorTable" class="table">
+                            <thead>
+                                <tr>
+                                    <th>Guarantor Name</th>
+                                    <th>Phone</th>
+                                    <th>Loan ID</th>
+                                    <th>Member</th>
+                                    <th>Amount Guaranteed</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="guarantorTableBody">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            		<!-- Reports Page -->
+                <div id="reportsPage" class="page-section">
+                    <div class="page-header">
+                        <h1>Reports</h1>
+                    </div>
+
+                    <div class="reports-grid">
+                        <div class="report-card" onclick="generateLoanReport()">
+                            <i class="fas fa-file-pdf"></i>
+                            <h3>Loan Report</h3>
+                            <p>View all loans and their details</p>
+                        </div>
+
+                        <div class="report-card" onclick="generateSavingsReport()">
+                            <i class="fas fa-file-pdf"></i>
+                            <h3>Savings Report</h3>
+                            <p>View savings accounts and balances</p>
+                        </div>
+
+                        <div class="report-card" onclick="generateRepaymentReport()">
+                            <i class="fas fa-file-pdf"></i>
+                            <h3>Repayment Report</h3>
+                            <p>View repayment history and status</p>
+                        </div>
+
+                        <div class="report-card" onclick="generateDefaultersReport()">
+                            <i class="fas fa-file-pdf"></i>
+                            <h3>Defaulters Report</h3>
+                            <p>View members with overdue payments</p>
+                        </div>
+
+                        <div class="report-card" onclick="generateIncomeReport()">
+                            <i class="fas fa-file-pdf"></i>
+                            <h3>Income Report</h3>
+                            <p>View interest income and fees</p>
+                        </div>
+
+                        <div class="report-card" onclick="generateFinancialReport()">
+                            <i class="fas fa-file-pdf"></i>
+                            <h3>Financial Report</h3>
+                            <p>View profit and loss statements</p>
+                        </div>
+
+                        <div class="report-card" onclick="generateMonthlyReport()">
+                            <i class="fas fa-file-pdf"></i>
+                            <h3>Monthly Report</h3>
+                            <p>View month-wise performance</p>
+                        </div>
+
+                        <div class="report-card" onclick="generateAnnualReport()">
+                            <i class="fas fa-file-pdf"></i>
+                            <h3>Annual Report</h3>
+                            <p>View yearly performance</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Accounting Page -->
+                <div id="accountingPage" class="page-section">
+                    <div class="page-header">
+                        <h1>Accounting</h1>
+                    </div>
+                		<div class="accounting-tabs">
+                        <button class="tab-btn active" onclick="switchAccountingTab('cash-book')">Cash Book</button>
+                        <button class="tab-btn" onclick="switchAccountingTab('transactions')">Transactions</button>
+                        <button class="tab-btn" onclick="switchAccountingTab('pl-statement')">P&L Statement</button>
+                    </div>
+
+                    <div id="cashBookTab" class="tab-content active">
+                        <div class="filters">
+                            <input type="date" id="cashBookStartDate">
+                            <input type="date" id="cashBookEndDate">
+                            <button class="btn btn-secondary" onclick="generateCashBook()">Generate</button>
+                        </div>
+                        <div class="table-responsive">
+                            <table id="cashBookTable" class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Description</th>
+                                        <th>Debit</th>
+                                        <th>Credit</th>
+                                        <th>Balance</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cashBookTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                		<div id="transactionsTab" class="tab-content">
+                        <div class="filters">
+                            <select id="transactionTypeFilter">
+                                <option value="">All Types</option>
+                                <option value="income">Income</option>
+                                <option value="expense">Expense</option>
+                            </select>
+                            <input type="date" id="transactionStartDate">
+                            <input type="date" id="transactionEndDate">
+                        </div>
+                        <div class="table-responsive">
+                            <table id="transactionsTable" class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Type</th>
+                                        <th>Description</th>
+                                        <th>Amount</th>
+                                        <th>Category</th>
+                                        <th>Recorded By</th>
+                                    </tr>
+                                		</thead>
+                                <tbody id="transactionsTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div id="plStatementTab" class="tab-content">
+                        <div class="profit-loss-statement">
+                            <h3>Profit & Loss Statement</h3>
+                            <div class="pl-section">
+                                <h4>Income</h4>
+                                <table class="table">
+                                    <tr>
+                                        <td>Interest Income</td>
+                                        <td id="interestIncomeAmount">KES 0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Fees</td>
+                                        <td id="feesAmount">KES 0</td>
+                              </tr>
+                                    <tr>
+                                        <td>Other Income</td>
+                                        <td id="otherIncomeAmount">KES 0</td>
+                                    </tr>
+                                    <tr class="total-row">
+                                        <td><strong>Total Income</strong></td>
+                                        <td id="totalIncomeAmount"><strong>KES 0</strong></td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="pl-section">
+                                <h4>Expenses</h4>
+                                <table class="table">
+                                    <tr>
+                                        <td>Operational Expenses</td>
+                                        <td id="operationalExpensesAmount">KES 0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Administrative Expenses</td>
+                                        <td id="administrativeExpensesAmount">KES 0</td>
+                                    </tr>
+                                		<tr>
+                                        <td>Other Expenses</td>
+                                        <td id="otherExpensesAmount">KES 0</td>
+                                    </tr>
+                                    <tr class="total-row">
+                                        <td><strong>Total Expenses</strong></td>
+                                        <td id="totalExpensesAmount"><strong>KES 0</strong></td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <div class="pl-section profit-section">
+                                <table class="table">
+                                    <tr class="total-row">
+                                        <td><strong>Net Profit/Loss</strong></td>
+                                        <td id="netProfitAmount"><strong>KES 0</strong></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            		<!-- Settings Page -->
+                <div id="settingsPage" class="page-section">
+                    <div class="page-header">
+                        <h1>Settings</h1>
+                    </div>
+
+                    <div class="settings-tabs">
+                        <button class="tab-btn active" onclick="switchSettingsTab('organization')">Organization</button>
+                        <button class="tab-btn" onclick="switchSettingsTab('notification')">Notifications</button>
+                        <button class="tab-btn" onclick="switchSettingsTab('security')">Security</button>
+                        <button class="tab-btn" onclick="switchSettingsTab('users')">Users & Roles</button>
+                    </div>
+
+                    <div id="organizationTab" class="tab-content active">
+                        <div class="settings-card">
+                            <h3>Organization Settings</h3>
+                            <form id="organizationForm" class="form">
+                                <div class="form-group">
+                                    <label for="orgName">Organization Name</label>
+                                    <input type="text" id="orgName" value="Mutuya Abdullah Savings & Loan Services">
+                                </div>
+                                <div class="form-group">
+                                    <label for="orgEmail">Email</label>
+                                    <input type="email" id="orgEmail" value="info@mutuya.com">
+                                </div>
+                                <div class="form-group">
+                                    <label for="orgPhone">Phone</label>
+                                    <input type="tel" id="orgPhone" value="+254-123-456789">
+                                </div>
+                                <div class="form-group">
+                                    <label for="orgAddress">Address</label>
+                                    <textarea id="orgAddress" rows="3">123 Main Street, Nairobi, Kenya</textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Save Settings</button>
+                            </form>
+                        </div>
+                    </div>
+                		<div id="notificationTab" class="tab-content">
+                        <div class="settings-card">
+                            <h3>Notification Settings</h3>
+                            <form id="notificationForm" class="form">
+                                <div class="form-group checkbox">
+                                    <input type="checkbox" id="emailNotifications" checked>
+                                    <label for="emailNotifications">Email Notifications</label>
+                                </div>
+                                <div class="form-group checkbox">
+                                    <input type="checkbox" id="smsNotifications" checked>
+                                    <label for="smsNotifications">SMS Notifications</label>
+                                </div>
+                                <div class="form-group checkbox">
+                                    <input type="checkbox" id="dueDateAlerts" checked>
+                                    <label for="dueDateAlerts">Due Date Alerts</label>
+                                </div>
+                                <div class="form-group checkbox">
+                                    <input type="checkbox" id="approvalNotifications" checked>
+                                    <label for="approvalNotifications">Loan Approval Notifications</label>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Save Settings</button>
+                            </form>
+                        </div>
+                				</div>
+
+                    <div id="securityTab" class="tab-content">
+                        <div class="settings-card">
+                            <h3>Security Settings</h3>
+                            <form id="securityForm" class="form">
+                                <div class="form-group">
+                                    <label for="newPassword">New Password</label>
+                                    <input type="password" id="newPassword" placeholder="Enter new password">
+                                </div>
+                                <div class="form-group">
+                                    <label for="confirmNewPassword">Confirm Password</label>
+                                    <input type="password" id="confirmNewPassword" placeholder="Confirm new password">
+                                </div>
+                                <button type="submit" class="btn btn-primary">Change Password</button>
+                            </form>
+                        </div>
+                    </div>
+                		<div id="usersTab" class="tab-content">
+                        <div class="settings-card">
+                            <h3>User Management</h3>
+                            <button class="btn btn-primary" onclick="showAddUserForm()" style="margin-bottom: 20px;">
+                                <i class="fas fa-plus"></i> Add New User
+                            </button>
+                            <div class="table-responsive">
+                                <table id="usersTable" class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Username</th>
+                                            <th>Email</th>
+                                            <th>Role</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="usersTableBody">
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                		</div>
+
+                <!-- User Profile Page -->
+                <div id="profilePage" class="page-section">
+                    <div class="page-header">
+                        <h1>My Profile</h1>
+                    </div>
+
+                    <div class="profile-container">
+                        <div class="profile-header">
+                            <img id="profileImage" src="https://via.placeholder.com/120" alt="Profile">
+                            <div class="profile-info">
+                                <h2 id="profileName">User Name</h2>
+                                <p id="profileEmail">user@example.com</p>
+                                <p id="profileRole">User Role</p>
+                            </div>
+                        </div>
+<div class="profile-details">
+                            <form id="profileEditForm" class="form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="profileFirstName">First Name</label>
+                                        <input type="text" id="profileFirstName" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="profileLastName">Last Name</label>
+                                        <input type="text" id="profileLastName" required>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="profileEmailEdit">Email</label>
+                                    <input type="email" id="profileEmailEdit" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="profilePhone">Phone</label>
+                                    <input type="tel" id="profilePhone">
+                                </div>
+
+                                <button type="submit" class="btn btn-primary">Update Profile</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Forms -->
+    
+    <!-- Add/Edit Borrower Modal -->
+    <div id="borrowerFormModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="borrowerFormTitle">Add New Borrower</h2>
+                <button type="button" class="close-btn" onclick="closeModal('borrowerFormModal')">&times;</button>
+            </div>
+            <form id="borrowerForm" class="form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="borrowerFirstName">First Name *</label>
+                        <input type="text" id="borrowerFirstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="borrowerLastName">Last Name *</label>
+                        <input type="text" id="borrowerLastName" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="borrowerEmail">Email *</label>
+                        <input type="email" id="borrowerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="borrowerPhone">Phone *</label>
+                        <input type="tel" id="borrowerPhone" required>
+                    </div>
+                </div>
+<div class="form-row">
+                    <div class="form-group">
+                        <label for="borrowerIDNumber">National ID *</label>
+                        <input type="text" id="borrowerIDNumber" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="borrowerDOB">Date of Birth *</label>
+                        <input type="date" id="borrowerDOB" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="borrowerAddress">Address</label>
+                    <textarea id="borrowerAddress" rows="2"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="borrowerIDPhoto">Upload ID Document</label>
+                    <input type="file" id="borrowerIDPhoto" accept="image/*,application/pdf">
+                </div>
+            		<div class="form-group">
+                    <label for="borrowerPassportPhoto">Upload Passport Photo</label>
+                    <input type="file" id="borrowerPassportPhoto" accept="image/*">
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Borrower</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('borrowerFormModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+		<!-- Loan Application Modal -->
+    <div id="loanApplicationModal" class="modal">
+        <div class="modal-content large-modal">
+            <div class="modal-header">
+                <h2>New Loan Application</h2>
+                <button type="button" class="close-btn" onclick="closeModal('loanApplicationModal')">&times;</button>
+            </div>
+            <form id="loanApplicationForm" class="form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="loanBorrower">Borrower *</label>
+                        <select id="loanBorrower" required>
+                            <option value="">Select Borrower</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="loanAmount">Loan Amount (KES) *</label>
+                        <input type="number" id="loanAmount" step="0.01" required>
+                    </div>
+                </div>
+            		<div class="form-row">
+                    <div class="form-group">
+                        <label for="loanTerm">Loan Term (Months) *</label>
+                        <input type="number" id="loanTerm" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loanInterestRate">Interest Rate (%) *</label>
+                        <input type="number" id="loanInterestRate" step="0.01" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="loanPurpose">Loan Purpose *</label>
+                    <select id="loanPurpose" required>
+                        <option value="">Select Purpose</option>
+                        <option value="business">Business</option>
+                        <option value="personal">Personal</option>
+                        <option value="education">Education</option>
+                        <option value="medical">Medical</option>
+                        <option value="agriculture">Agriculture</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+            		<div class="form-group">
+                    <label for="loanDescription">Description/Details</label>
+                    <textarea id="loanDescription" rows="3"></textarea>
+                </div>
+
+                <h4 style="margin-top: 20px; margin-bottom: 10px;">Guarantor Information</h4>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="guarantorFirstName">Guarantor First Name</label>
+                        <input type="text" id="guarantorFirstName">
+                    </div>
+                    <div class="form-group">
+                        <label for="guarantorLastName">Guarantor Last Name</label>
+                        <input type="text" id="guarantorLastName">
+                    </div>
+                </div>
+<div class="form-row">
+                    <div class="form-group">
+                        <label for="guarantorPhone">Guarantor Phone</label>
+                        <input type="tel" id="guarantorPhone">
+                    </div>
+                    <div class="form-group">
+                        <label for="guarantorRelationship">Relationship to Borrower</label>
+                        <input type="text" id="guarantorRelationship">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="guarantorContactInfo">Guarantor Contact Address</label>
+                    <textarea id="guarantorContactInfo" rows="2"></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Submit Application</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('loanApplicationModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    		</div>
+
+    <!-- Record Repayment Modal -->
+    <div id="repaymentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Record Repayment</h2>
+                <button type="button" class="close-btn" onclick="closeModal('repaymentModal')">&times;</button>
+            </div>
+            <form id="repaymentForm" class="form">
+                <div class="form-group">
+                    <label for="repaymentLoan">Select Loan *</label>
+                    <select id="repaymentLoan" required>
+                        <option value="">Select Loan</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="loanDetailsContainer" style="display:none; background: #f5f5f5; padding: 10px; border-radius: 5px;">
+                    <p><strong>Loan Amount:</strong> <span id="repaymentLoanAmount">0</span></p>
+                    <p><strong>Outstanding Balance:</strong> <span id="repaymentOutstanding">0</span></p>
+                    <p><strong>Monthly Payment:</strong> <span id="repaymentMonthly">0</span></p>
+                </div>
+            		<div class="form-row">
+                    <div class="form-group">
+                        <label for="repaymentAmount">Repayment Amount (KES) *</label>
+                        <input type="number" id="repaymentAmount" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="repaymentDate">Payment Date *</label>
+                        <input type="date" id="repaymentDate" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="repaymentMethod">Payment Method *</label>
+                    <select id="repaymentMethod" required>
+                        <option value="">Select Method</option>
+                        <option value="cash">Cash</option>
+                        <option value="bank_transfer">Bank Transfer</option>
+                        <option value="mobile_money">Mobile Money</option>
+                        <option value="check">Check</option>
+                    </select>
+                </div>
+            		<div class="form-group">
+                    <label for="repaymentReference">Reference Number</label>
+                    <input type="text" id="repaymentReference">
+                </div>
+
+                <div class="form-group">
+                    <label for="repaymentNotes">Notes</label>
+                    <textarea id="repaymentNotes" rows="3"></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Record Payment</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('repaymentModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+		<!-- Savings Transaction Modal -->
+    <div id="savingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="savingsModalTitle">Record Deposit</h2>
+                <button type="button" class="close-btn" onclick="closeModal('savingsModal')">&times;</button>
+            </div>
+            <form id="savingsForm" class="form">
+                <input type="hidden" id="savingsType">
+
+                <div class="form-group">
+                    <label for="savingsMember">Select Member *</label>
+                    <select id="savingsMember" required>
+                        <option value="">Select Member</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="savingsBalanceContainer" style="display:none; background: #f5f5f5; padding: 10px; border-radius: 5px;">
+                    <p><strong>Current Balance:</strong> <span id="savingsBalance">KES 0</span></p>
+                </div>
+            		<div class="form-row">
+                    <div class="form-group">
+                        <label for="savingsAmount">Amount (KES) *</label>
+                        <input type="number" id="savingsAmount" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="savingsDate">Date *</label>
+                        <input type="date" id="savingsDate" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="savingsMethod">Payment Method *</label>
+                    <select id="savingsMethod" required>
+                        <option value="">Select Method</option>
+                        <option value="cash">Cash</option>
+                        <option value="bank_transfer">Bank Transfer</option>
+                        <option value="mobile_money">Mobile Money</option>
+                    </select>
+                </div>
+            		<div class="form-group">
+                    <label for="savingsReference">Reference Number</label>
+                    <input type="text" id="savingsReference">
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save Transaction</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('savingsModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+		<!-- Disbursement Modal -->
+    <div id="disbursementModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Record Disbursement</h2>
+                <button type="button" class="close-btn" onclick="closeModal('disbursementModal')">&times;</button>
+            </div>
+            <form id="disbursementForm" class="form">
+                <div class="form-group">
+                    <label for="disbursementLoan">Loan *</label>
+                    <input type="text" id="disbursementLoan" disabled>
+                    <input type="hidden" id="disbursementLoanID">
+                </div>
+
+                <div class="form-group">
+                    <label for="disbursementAmount">Disbursement Amount (KES) *</label>
+                    <input type="number" id="disbursementAmount" step="0.01" required>
+                </div>
+            		<div class="form-row">
+                    <div class="form-group">
+                        <label for="disbursementDate">Disbursement Date *</label>
+                        <input type="date" id="disbursementDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="disbursementMethod">Payment Method *</label>
+                        <select id="disbursementMethod" required>
+                            <option value="">Select Method</option>
+                            <option value="bank_transfer">Bank Transfer</option>
+                            <option value="cash">Cash</option>
+                            <option value="mobile_money">Mobile Money</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="disbursementReference">Reference Number</label>
+                    <input type="text" id="disbursementReference">
+                </div>
+<div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Record Disbursement</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('disbursementModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Guarantor Modal -->
+    <div id="guarantorModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Guarantor</h2>
+                <button type="button" class="close-btn" onclick="closeModal('guarantorModal')">&times;</button>
+            </div>
+            <form id="guarantorForm" class="form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="addGuarantorFirstName">First Name *</label>
+                        <input type="text" id="addGuarantorFirstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="addGuarantorLastName">Last Name *</label>
+                        <input type="text" id="addGuarantorLastName" required>
+                    </div>
+                		</div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="addGuarantorPhone">Phone *</label>
+                        <input type="tel" id="addGuarantorPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="addGuarantorEmail">Email</label>
+                        <input type="email" id="addGuarantorEmail">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="addGuarantorLoan">Associated Loan *</label>
+                    <select id="addGuarantorLoan" required>
+                        <option value="">Select Loan</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="addGuarantorAmount">Amount Guaranteed (KES) *</label>
+                    <input type="number" id="addGuarantorAmount" step="0.01" required>
+                </div>
+            		<div class="form-group">
+                    <label for="addGuarantorDocument">Upload Document (ID/Passport)</label>
+                    <input type="file" id="addGuarantorDocument" accept="image/*,application/pdf">
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Add Guarantor</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('guarantorModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="changePasswordModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Change Password</h2>
+                <button type="button" class="close-btn" onclick="closeModal('changePasswordModal')">&times;</button>
+            </div>
+            <form id="changePasswordForm" class="form">
+                <div class="form-group">
+                    <label for="currentPassword">Current Password *</label>
+                    <input type="password" id="currentPassword" required>
+                </div>
+            		<div class="form-group">
+                    <label for="newPasswordInput">New Password *</label>
+                    <input type="password" id="newPasswordInput" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPasswordInput">Confirm Password *</label>
+                    <input type="password" id="confirmPasswordInput" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Change Password</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('changePasswordModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+<!-- Add User Modal -->
+    <div id="addUserModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New User</h2>
+                <button type="button" class="close-btn" onclick="closeModal('addUserModal')">&times;</button>
+            </div>
+            <form id="addUserForm" class="form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="addUserFirstName">First Name *</label>
+                        <input type="text" id="addUserFirstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="addUserLastName">Last Name *</label>
+                        <input type="text" id="addUserLastName" required>
+                    </div>
+                </div>
+            		<div class="form-group">
+                    <label for="addUserEmail">Email *</label>
+                    <input type="email" id="addUserEmail" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="addUserRole">Role *</label>
+                    <select id="addUserRole" required>
+                        <option value="">Select Role</option>
+                        <option value="admin">Administrator</option>
+                        <option value="staff">Staff</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="addUserPassword">Password *</label>
+                    <input type="password" id="addUserPassword" required>
+                </div>
+<div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Add User</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('addUserModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Print Template -->
+    <div id="printTemplate" style="display: none;">
+        <div id="printContent"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+<style>
+/* ===========================
+   GLOBAL STYLES & VARIABLES
+   =========================== */
+
+:root {
+    --primary-color: #667eea;
+    --primary-dark: #5568d3;
+    --secondary-color: #764ba2;
+    --accent-color: #f5576c;
+    --success-color: #43e97b;
+    --warning-color: #fa709a;
+    --danger-color: #f5576c;
+    --info-color: #4facfe;
+    --light-bg: #f5f7fa;
+    --dark-bg: #2c3e50;
+    --text-dark: #333;
+    --text-light: #666;
+    --border-color: #e0e0e0;
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.15);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--light-bg);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* ===========================
+   UTILITY CLASSES
+   =========================== */
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-secondary {
+    background: #e0e0e0;
+    color: var(--text-dark);
+}
+
+.btn-secondary:hover {
+    background: #d0d0d0;
+}
+
+.btn-danger {
+    background: var(--danger-color);
+    color: white;
+}
+
+.btn-danger:hover {
+    opacity: 0.9;
+}
+
+.btn-success {
+    background: var(--success-color);
+    color: white;
+}
+
+.btn-success:hover {
+    opacity: 0.9;
+}
+
+.btn-block {
+    width: 100%;
+    justify-content: center;
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    color: var(--text-dark);
+    position: relative;
+    padding: 8px;
+}
+
+.btn-icon:hover {
+    color: var(--primary-color);
+}
+
+.badge {
+    display: inline-block;
+    background: var(--danger-color);
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+/* ===========================
+   MODAL STYLES
+   =========================== */
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-content {
+    background: white;
+    border-radius: 10px;
+    box-shadow: var(--shadow-lg);
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: slideUp 0.3s ease;
+}
+
+.modal-content.large-modal {
+    max-width: 800px;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.login-form {
+    max-width: 400px;
+}
+
+.modal-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    font-size: 22px;
+    color: var(--text-dark);
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: var(--text-light);
+    transition: var(--transition);
+}
+
+.close-btn:hover {
+    color: var(--text-dark);
+}
+
+/* ===========================
+   LOGIN PAGE
+   =========================== */
+
+.login-header {
+    text-align: center;
+    padding: 30px 20px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    border-radius: 10px 10px 0 0;
+}
+
+.login-header i {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.login-header h1 {
+    font-size: 24px;
+    margin: 10px 0 5px;
+}
+
+.login-header p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.form {
+    padding: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-group.checkbox {
+    display: flex;
+    align-items: center;
+}
+
+.form-group.checkbox input[type="checkbox"] {
+    width: auto;
+    margin-right: 10px;
+}
+
+.form-group.checkbox label {
+    margin: 0;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+@media (max-width: 600px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.form-actions button {
+    flex: 1;
+}
+
+.login-footer {
+    padding: 15px 20px;
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+    font-size: 13px;
+}
+
+.login-footer a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-footer a:hover {
+    text-decoration: underline;
+}
+
+.login-footer span {
+    margin: 0 10px;
+    color: var(--text-light);
+}
+
+.info-text {
+    font-size: 13px;
+    color: var(--text-light);
+    background: var(--light-bg);
+    padding: 10px;
+    border-radius: 5px;
+}
+
+/* ===========================
+   DASHBOARD LAYOUT
+   =========================== */
+
+.dashboard {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 250px;
+    background: var(--dark-bg);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    box-shadow: var(--shadow-md);
+    transition: transform 0.3s ease;
+}
+
+.sidebar.collapsed {
+    transform: translateX(-250px);
+}
+
+.sidebar-header {
+    padding: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.logo i {
+    font-size: 24px;
+    color: var(--primary-color);
+}
+
+.sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 0;
+}
+
+.nav-menu {
+    list-style: none;
+}
+
+.nav-menu li {
+    margin: 0;
+}
+
+.nav-menu > li > a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.nav-menu > li > a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.nav-menu > li > a.active {
+    background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+}
+
+.nav-menu > li > a i {
+    width: 20px;
+    text-align: center;
+}
+
+.nav-submenu {
+    list-style: none;
+    display: none;
+}
+
+.nav-menu > li.expanded > .nav-submenu {
+    display: block;
+}
+
+.nav-submenu li a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px 10px 50px;
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    font-size: 13px;
+    transition: var(--transition);
+}
+
+.nav-submenu li a:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.nav-submenu li a.active {
+    color: white;
+    background: rgba(102, 126, 234, 0.3);
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.topbar {
+    background: white;
+    padding: 15px 30px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.btn-sidebar-toggle {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: var(--text-dark);
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .btn-sidebar-toggle {
+        display: block;
+    }
+}
+
+.breadcrumb {
+    font-size: 13px;
+    color: var(--text-light);
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.search-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--light-bg);
+    padding: 8px 15px;
+    border-radius: 5px;
+    width: 300px;
+}
+
+.search-bar input {
+    background: none;
+    border: none;
+    flex: 1;
+}
+
+.search-bar input:focus {
+    outline: none;
+}
+
+.search-bar i {
+    color: var(--text-light);
+}
+
+@media (max-width: 768px) {
+    .search-bar {
+        width: 150px;
+    }
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-profile img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-menu {
+    position: relative;
+}
+
+.profile-menu button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+.profile-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: white;
+    border-radius: 5px;
+    box-shadow: var(--shadow-lg);
+    min-width: 200px;
+    z-index: 1001;
+}
+
+.profile-dropdown.active {
+    display: block;
+}
+
+.profile-dropdown a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    color: var(--text-dark);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.profile-dropdown a:first-child {
+    border-radius: 5px 5px 0 0;
+}
+
+.profile-dropdown a:hover {
+    background: var(--light-bg);
+}
+
+.profile-dropdown hr {
+    margin: 5px 0;
+    border: none;
+    border-top: 1px solid var(--border-color);
+}
+
+/* ===========================
+   NOTIFICATION PANEL
+   =========================== */
+
+.notification-panel {
+    display: none;
+    position: absolute;
+    top: 60px;
+    right: 30px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: var(--shadow-lg);
+    width: 350px;
+    max-height: 500px;
+    overflow-y: auto;
+    z-index: 999;
+}
+
+.notification-panel.active {
+    display: block;
+}
+
+.notification-header {
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.notification-header h3 {
+    font-size: 16px;
+    color: var(--text-dark);
+}
+
+.notification-list {
+    padding: 0;
+}
+
+.notification-item {
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    gap: 10px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.notification-item:hover {
+    background: var(--light-bg);
+}
+
+.notification-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.notification-icon.info {
+    background: rgba(79, 172, 254, 0.2);
+    color: var(--info-color);
+}
+
+.notification-icon.success {
+    background: rgba(67, 233, 123, 0.2);
+    color: var(--success-color);
+}
+
+.notification-icon.warning {
+    background: rgba(250, 112, 154, 0.2);
+    color: var(--warning-color);
+}
+
+.notification-content {
+    flex: 1;
+}
+
+.notification-content h4 {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 3px;
+    color: var(--text-dark);
+}
+
+.notification-content p {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+/* ===========================
+   PAGE CONTENT
+   =========================== */
+
+.page-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 30px;
+}
+
+.page-section {
+    display: none;
+}
+
+.page-section.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.page-header h1 {
+    font-size: 28px;
+    color: var(--text-dark);
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+@media (max-width: 768px) {
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .header-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .header-actions button {
+        flex: 1;
+        min-width: 150px;
+    }
+}
+
+/* ===========================
+   DASHBOARD STATS
+   =========================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    gap: 15px;
+    transition: var(--transition);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: white;
+    flex-shrink: 0;
+}
+
+.stat-info {
+    flex: 1;
+}
+
+.stat-info h3 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-light);
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.stat-info small {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.borrower-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.borrower-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.action-btn {
+    background: white;
+    border: 2px solid var(--primary-color);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.action-btn:hover {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+}
+
+.action-btn i {
+    font-size: 28px;
+}
+
+/* ===========================
+   CHARTS
+   =========================== */
+
+.charts-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.chart-container {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+}
+
+.chart-container h3 {
+    margin-bottom: 20px;
+    color: var(--text-dark);
+}
+
+/* ===========================
+   TABLES
+   =========================== */
+
+.table-responsive {
+    background: white;
+    border-radius: 10px;
+    overflow-x: auto;
+    box-shadow: var(--shadow-sm);
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table thead {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+}
+
+.table thead tr {
+    border: none;
+}
+
+.table th {
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.table td {
+    padding: 15px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 13px;
+}
+
+.table tbody tr:hover {
+    background: var(--light-bg);
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    position: static;
+    width: auto;
+    height: auto;
+}
+
+.badge-success {
+    background: rgba(67, 233, 123, 0.2);
+    color: var(--success-color);
+}
+
+.badge-pending {
+    background: rgba(250, 112, 154, 0.2);
+    color: var(--warning-color);
+}
+
+.badge-approved {
+    background: rgba(79, 172, 254, 0.2);
+    color: var(--info-color);
+}
+
+.badge-rejected {
+    background: rgba(245, 87, 108, 0.2);
+    color: var(--danger-color);
+}
+
+.badge-active {
+    background: rgba(67, 233, 123, 0.2);
+    color: var(--success-color);
+}
+
+.badge-inactive {
+    background: rgba(230, 230, 230, 0.2);
+    color: #999;
+}
+
+.table-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.table-actions .btn {
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+/* ===========================
+   FILTERS
+   =========================== */
+
+.filters {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.filters input,
+.filters select {
+    padding: 10px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    font-size: 13px;
+    min-width: 200px;
+}
+
+.filters input:focus,
+.filters select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* ===========================
+   RECENT TRANSACTIONS
+   =========================== */
+
+.recent-transactions {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+}
+
+.recent-transactions h3 {
+    margin-bottom: 20px;
+    color: var(--text-dark);
+}
+
+/* ===========================
+   LOANS GRID
+   =========================== */
+
+.loans-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.loan-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    border-left: 5px solid var(--primary-color);
+    transition: var(--transition);
+}
+
+.loan-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.loan-card h4 {
+    color: var(--text-dark);
+    margin-bottom: 12px;
+}
+
+.loan-detail {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.loan-detail:last-child {
+    border-bottom: none;
+}
+
+.loan-detail strong {
+    color: var(--text-dark);
+}
+
+.loan-detail span {
+    color: var(--text-light);
+}
+
+/* ===========================
+   REPORTS
+   =========================== */
+
+.reports-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.report-card {
+    background: white;
+    border-radius: 10px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.report-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-lg);
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+}
+
+.report-card i {
+    font-size: 36px;
+    margin-bottom: 15px;
+    color: var(--primary-color);
+}
+
+.report-card:hover i {
+    color: white;
+}
+
+.report-card h3 {
+    margin-bottom: 8px;
+}
+
+.report-card p {
+    font-size: 13px;
+    color: var(--text-light);
+}
+
+.report-card:hover p {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* ===========================
+   SETTINGS
+   =========================== */
+
+.settings-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tab-btn {
+    padding: 12px 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-light);
+    border-bottom: 3px solid transparent;
+    transition: var(--transition);
+}
+
+.tab-btn.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+}
+
+.tab-btn:hover {
+    color: var(--primary-color);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+.settings-card {
+    background: white;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: var(--shadow-sm);
+}
+
+.settings-card h3 {
+    margin-bottom: 20px;
+    color: var(--text-dark);
+}
+
+.accounting-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.pl-section {
+    margin-bottom: 20px;
+}
+
+.pl-section h4 {
+    margin-bottom: 10px;
+    color: var(--text-dark);
+}
+
+.pl-section .table {
+    width: 100%;
+}
+.pl-section .table td {
+    padding: 10px 15px;
+    border: none;
+}
+
+.total-row {
+    background: var(--light-bg);
+    font-weight: 600;
+}
+
+.profit-section {
+    margin-top: 30px;
+    background: var(--light-bg);
+    border-radius: 8px;
+    padding: 15px;
+}
+
+/* ===========================
+   PROFILE PAGE
+   =========================== */
+
+.profile-container {
+    background: white;
+    border-radius: 10px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.profile-header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.profile-header img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+}
+.profile-info h2 {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.profile-info p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.profile-details {
+    padding: 30px;
+}
+
+/* ===========================
+   RESPONSIVE DESIGN
+   =========================== */
+
+@media (max-width: 1024px) {
+    .page-content {
+        padding: 20px;
+    }
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .charts-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        transform: none;
+    }
+
+    .sidebar.collapsed {
+        transform: translateY(100%);
+    }
+
+    .main-content {
+        padding-bottom: 60px;
+    }
+
+    .sidebar-nav {
+        display: flex;
+        flex-wrap: wrap;
+        height: auto;
+    }
+
+    .nav-menu {
+        display: flex;
+        flex-wrap: wrap;
+    }
+        .nav-menu > li {
+        flex: 1;
+        min-width: 150px;
+    }
+
+    .nav-menu > li > a {
+        padding: 12px 10px;
+        font-size: 12px;
+    }
+
+    .nav-menu > li > a i {
+        display: none;
+    }
+
+    .nav-submenu {
+        display: none !important;
+    }
+
+    .topbar {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+    .topbar-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .search-bar {
+        width: 100%;
+    }
+
+    .page-header {
+        flex-direction: column;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .borrower-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .borrower-actions {
+        grid-template-columns: repeat(2, 1fr);
+    }
+        .filters {
+        flex-direction: column;
+    }
+
+    .filters input,
+    .filters select {
+        width: 100%;
+        min-width: unset;
+    }
+
+    .modal-content {
+        max-width: 95%;
+        border-radius: 15px 15px 0 0;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .table {
+        font-size: 11px;
+    }
+.table th,
+    .table td {
+        padding: 10px 8px;
+    }
+
+    .settings-tabs {
+        flex-direction: column;
+        border-bottom: none;
+    }
+
+    .tab-btn {
+        border-bottom: none;
+        border-left: 3px solid transparent;
+        padding: 12px 15px;
+    }
+
+    .tab-btn.active {
+        border-left-color: var(--primary-color);
+    }
+}
+@media (max-width: 480px) {
+    .page-content {
+        padding: 15px;
+    }
+
+    .page-header h1 {
+        font-size: 22px;
+    }
+
+    .stat-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .stat-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+    }
+    .reports-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .table-responsive {
+        font-size: 12px;
+    }
+
+    .modal-content {
+        width: 98%;
+    }
+
+    .form {
+        padding: 15px;
+    }
+
+    .header-actions {
+        width: 100%;
+    }
+
+    .header-actions .btn {
+        width: 100%;
+    }
+}
+/* ===========================
+   ANIMATIONS & TRANSITIONS
+   =========================== */
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loading {
+    animation: spin 1s linear infinite;
+}
+
+/* ===========================
+   PRINT STYLES
+   =========================== */
+@media print {
+    body {
+        background: white;
+    }
+
+    .sidebar,
+    .topbar,
+    .header-actions,
+    .filters,
+    .btn,
+    .modal,
+    .profile-menu,
+    .notification-panel {
+        display: none !important;
+    }
+
+    .dashboard {
+        display: block;
+    }
+    .main-content {
+        height: auto;
+    }
+
+    .page-content {
+        padding: 0;
+    }
+
+    .page-section {
+        display: block !important;
+        page-break-after: always;
+    }
+
+    .table {
+        page-break-inside: avoid;
+    }
+
+    .stat-card,
+    .chart-container,
+    .table-responsive {
+        page-break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid var(--border-color);
+    }
+}
+
+</style>
+<script>
+// ===========================
+// LOAN MANAGEMENT SYSTEM - JAVASCRIPT
+// ===========================
+
+// ===========================
+// DATA STORAGE & INITIALIZATION
+// ===========================
+
+let currentUser = null;
+let userRole = null;
+let systemData = {
+    borrowers: [],
+    loans: [],
+    repayments: [],
+    savings: [],
+    guarantors: [],
+    transactions: [],
+    users: [],
+    notifications: [],
+    settings: {
+        interestType: 'fixed',
+        interestRate: 15,
+        penaltyType: 'percentage',
+        penaltyValue: 5,
+        daysOverdue: 7
+    }
+};
+
+// Sample data for demonstration
+function initializeSampleData() {
+    systemData.borrowers = [
+        {
+            id: 'BR001',
+            firstName: 'John',
+            lastName: 'Doe',
+            email: 'john@example.com',
+            phone: '+254-712-345678',
+            idNumber: '12345678',
+            dateOfBirth: '1985-05-15',
+            address: '123 Main St, Nairobi',
+            status: 'active',
+            savingsBalance: 50000,
+            createdDate: '2024-01-15'
+        },
+        {
+            id: 'BR002',
+            firstName: 'Jane',
+            lastName: 'Smith',
+            email: 'jane@example.com',
+            phone: '+254-712-345679',
+            idNumber: '87654321',
+            dateOfBirth: '1990-03-20',
+            address: '456 Oak Ave, Nairobi',
+            status: 'active',
+            savingsBalance: 75000,
+            createdDate: '2024-01-20'
+        }
+    ];
+
+    systemData.loans = [
+        {
+            id: 'LN001',
+            borrowerId: 'BR001',
+            amount: 100000,
+            term: 12,
+            interestRate: 15,
+            purpose: 'business',
+            status: 'active',
+            applicationDate: '2024-01-15',
+            approvalDate: '2024-01-20',
+            disbursementDate: '2024-01-22',
+            paidAmount: 25000,
+            outstandingBalance: 75000
+        },
+        {
+            id: 'LN002',
+            borrowerId: 'BR002',
+            amount: 150000,
+            term: 18,
+            interestRate: 12,
+            purpose: 'education',
+            status: 'pending',
+            applicationDate: '2024-02-01',
+            approvalDate: null,
+            disbursementDate: null,
+            paidAmount: 0,
+            outstandingBalance: 150000
+        }
+    ];
+
+    systemData.savings = [
+        {
+            id: 'SAV001',
+            borrowerId: 'BR001',
+            type: 'deposit',
+            amount: 20000,
+            date: '2024-02-15',
+            method: 'cash',
+            balance: 50000
+        }
+    ];
+
+    systemData.users = [
+        {
+            id: 'USR001',
+            firstName: 'Admin',
+            lastName: 'User',
+            email: 'admin@mutuya.com',
+            password: 'admin123',
+            role: 'admin',
+            status: 'active'
+        },
+        {
+            id: 'USR002',
+            firstName: 'Staff',
+            lastName: 'Member',
+            email: 'staff@mutuya.com',
+            password: 'staff123',
+            role: 'staff',
+            status: 'active'
+        }
+    ];
+
+    localStorage.setItem('systemData', JSON.stringify(systemData));
+}
+
+// Load data from localStorage
+function loadSystemData() {
+    const data = localStorage.getItem('systemData');
+    if (data) {
+        systemData = JSON.parse(data);
+    } else {
+        initializeSampleData();
+    }
+}
+
+// Save data to localStorage
+function saveSystemData() {
+    localStorage.setItem('systemData', JSON.stringify(systemData));
+}
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', function() {
+    loadSystemData();
+    setupEventListeners();
+    
+    // Check if user is already logged in
+    const storedUser = localStorage.getItem('currentUser');
+    if (storedUser) {
+        currentUser = JSON.parse(storedUser);
+        userRole = currentUser.role;
+        showDashboard();
+    }
+});
+
+// ===========================
+// EVENT LISTENERS
+// ===========================
+
+function setupEventListeners() {
+    // Login Form
+    const loginForm = document.getElementById('loginForm');
+    if (loginForm) {
+        loginForm.addEventListener('submit', handleLogin);
+    }
+
+    // Registration Form
+    const registrationForm = document.getElementById('registrationForm');
+    if (registrationForm) {
+        registrationForm.addEventListener('submit', handleRegistration);
+    }
+
+    // Password Reset Form
+    const passwordResetForm = document.getElementById('passwordResetForm');
+    if (passwordResetForm) {
+        passwordResetForm.addEventListener('submit', handlePasswordReset);
+    }
+
+    // Borrower Form
+    const borrowerForm = document.getElementById('borrowerForm');
+    if (borrowerForm) {
+        borrowerForm.addEventListener('submit', handleSaveBorrower);
+    }
+
+    // Loan Application Form
+    const loanApplicationForm = document.getElementById('loanApplicationForm');
+    if (loanApplicationForm) {
+        loanApplicationForm.addEventListener('submit', handleLoanApplication);
+    }
+
+    // Repayment Form
+    const repaymentForm = document.getElementById('repaymentForm');
+    if (repaymentForm) {
+        repaymentForm.addEventListener('submit', handleRecordRepayment);
+    }
+
+    // Savings Form
+    const savingsForm = document.getElementById('savingsForm');
+    if (savingsForm) {
+        savingsForm.addEventListener('submit', handleRecordSavings);
+    }
+
+    // Disbursement Form
+    const disbursementForm = document.getElementById('disbursementForm');
+    if (disbursementForm) {
+        disbursementForm.addEventListener('submit', handleRecordDisbursement);
+    }
+
+    // Guarantor Form
+    const guarantorForm = document.getElementById('guarantorForm');
+    if (guarantorForm) {
+        guarantorForm.addEventListener('submit', handleAddGuarantor);
+    }
+
+    // Change Password Form
+    const changePasswordForm = document.getElementById('changePasswordForm');
+    if (changePasswordForm) {
+        changePasswordForm.addEventListener('submit', handleChangePassword);
+    }
+
+    // Add User Form
+    const addUserForm = document.getElementById('addUserForm');
+    if (addUserForm) {
+        addUserForm.addEventListener('submit', handleAddUser);
+    }
+
+    // Loan Application Form - Load Borrowers
+    const loanBorrower = document.getElementById('loanBorrower');
+    if (loanBorrower) {
+        loadBorrowersList();
+    }
+
+    // Repayment Form - Load Loans
+    const repaymentLoan = document.getElementById('repaymentLoan');
+    if (repaymentLoan) {
+        repaymentLoan.addEventListener('change', loadRepaymentLoanDetails);
+        loadLoansForRepayment();
+    }
+
+    // Savings Form - Load Members
+    const savingsMember = document.getElementById('savingsMember');
+    if (savingsMember) {
+        savingsMember.addEventListener('change', loadSavingsBalance);
+        loadMembersForSavings();
+    }
+
+    // Borrower Search & Filter
+    const borrowerSearch = document.getElementById('borrowerSearch');
+    if (borrowerSearch) {
+        borrowerSearch.addEventListener('keyup', filterBorrowers);
+    }
+
+    const borrowerFilter = document.getElementById('borrowerFilter');
+    if (borrowerFilter) {
+        borrowerFilter.addEventListener('change', filterBorrowers);
+    }
+
+    // Loan Application Filter
+    const loanApplicationStatusFilter = document.getElementById('loanApplicationStatusFilter');
+    if (loanApplicationStatusFilter) {
+        loanApplicationStatusFilter.addEventListener('change', filterLoanApplications);
+    }
+
+    // Repayment Search & Filter
+    const repaymentSearch = document.getElementById('repaymentSearch');
+    if (repaymentSearch) {
+        repaymentSearch.addEventListener('keyup', filterRepayments);
+    }
+
+    // Savings Search & Filter
+    const savingsSearch = document.getElementById('savingsSearch');
+    if (savingsSearch) {
+        savingsSearch.addEventListener('keyup', filterSavings);
+    }
+
+    // Guarantor Search
+    const guarantorSearch = document.getElementById('guarantorSearch');
+    if (guarantorSearch) {
+        guarantorSearch.addEventListener('keyup', filterGuarantors);
+    }
+
+    // Links for Login Page
+    const registerLink = document.getElementById('registerLink');
+    if (registerLink) {
+        registerLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            openModal('registrationModal');
+        });
+    }
+
+    const forgotPasswordLink = document.getElementById('forgotPasswordLink');
+    if (forgotPasswordLink) {
+        forgotPasswordLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            openModal('passwordResetModal');
+        });
+    }
+
+    // Interest Configuration Form
+    const interestConfigForm = document.getElementById('interestConfigForm');
+    if (interestConfigForm) {
+        interestConfigForm.addEventListener('submit', handleInterestConfig);
+    }
+
+    // Penalty Configuration Form
+    const penaltyConfigForm = document.getElementById('penaltyConfigForm');
+    if (penaltyConfigForm) {
+        penaltyConfigForm.addEventListener('submit', handlePenaltyConfig);
+    }
+
+    // Organization Form
+    const organizationForm = document.getElementById('organizationForm');
+    if (organizationForm) {
+        organizationForm.addEventListener('submit', handleOrganizationSettings);
+    }
+
+    // Profile Edit Form
+    const profileEditForm = document.getElementById('profileEditForm');
+    if (profileEditForm) {
+        profileEditForm.addEventListener('submit', handleProfileUpdate);
+    }
+}
+
+// ===========================
+// AUTHENTICATION
+// ===========================
+
+function handleLogin(e) {
+    e.preventDefault();
+
+    const email = document.getElementById('loginEmail').value;
+    const password = document.getElementById('loginPassword').value;
+    const role = document.getElementById('loginRole').value;
+
+    // Demo login - replace with real authentication
+    if (!email || !password || !role) {
+        showNotification('Please fill all fields', 'warning');
+        return;
+    }
+
+    // Find user
+    const user = systemData.users.find(u => 
+        (u.email === email || u.email.split('@')[0] === email) && 
+        u.password === password && 
+        u.role === role
+    );
+
+    if (user) {
+        currentUser = {
+            id: user.id,
+            firstName: user.firstName,
+            lastName: user.lastName,
+            email: user.email,
+            role: user.role
+        };
+        userRole = user.role;
+        
+        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+        showNotification('Login successful!', 'success');
+        
+        setTimeout(() => {
+            showDashboard();
+        }, 500);
+    } else {
+        // Check for borrower login
+        const borrower = systemData.borrowers.find(b => 
+            (b.email === email || b.idNumber === email) && 
+            role === 'borrower'
+        );
+
+        if (borrower && password === '010813') { // Demo password
+            currentUser = {
+                id: borrower.id,
+                firstName: borrower.firstName,
+                lastName: borrower.lastName,
+                email: borrower.email,
+                role: 'borrower'
+            };
+            userRole = 'borrower';
+            
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            showNotification('Login successful!', 'success');
+            
+            setTimeout(() => {
+                showDashboard();
+            }, 500);
+        } else {
+            showNotification('Invalid credentials', 'warning');
+        }
+    }
+}
+
+function handleRegistration(e) {
+    e.preventDefault();
+
+    const firstName = document.getElementById('regFirstName').value;
+    const lastName = document.getElementById('regLastName').value;
+    const email = document.getElementById('regEmail').value;
+    const phone = document.getElementById('regPhone').value;
+    const idNumber = document.getElementById('regIDNumber').value;
+    const password = document.getElementById('regPassword').value;
+    const confirmPassword = document.getElementById('regConfirmPassword').value;
+
+    if (password !== confirmPassword) {
+        showNotification('Passwords do not match', 'warning');
+        return;
+    }
+
+    // Check if email already exists
+    if (systemData.borrowers.some(b => b.email === email)) {
+        showNotification('Email already registered', 'warning');
+        return;
+    }
+
+    const newBorrower = {
+        id: 'BR' + Date.now(),
+        firstName,
+        lastName,
+        email,
+        phone,
+        idNumber,
+        status: 'active',
+        savingsBalance: 0,
+        createdDate: new Date().toISOString().split('T')[0]
+    };
+
+    systemData.borrowers.push(newBorrower);
+    saveSystemData();
+
+    showNotification('Registration successful! You can now login.', 'success');
+    closeModal('registrationModal');
+    document.getElementById('registrationForm').reset();
+}
+
+function handlePasswordReset(e) {
+    e.preventDefault();
+
+    const email = document.getElementById('resetEmail').value;
+
+    // Check if email exists
+    const userExists = systemData.users.some(u => u.email === email) || 
+                      systemData.borrowers.some(b => b.email === email);
+
+    if (userExists) {
+        showNotification('Password reset link sent to ' + email, 'success');
+        closeModal('passwordResetModal');
+        document.getElementById('passwordResetForm').reset();
+    } else {
+        showNotification('Email not found', 'warning');
+    }
+}
+
+function logout() {
+    localStorage.removeItem('currentUser');
+    currentUser = null;
+    userRole = null;
+    document.getElementById('loginForm').reset();
+    document.getElementById('loginModal').classList.add('active');
+    document.getElementById('mainDashboard').style.display = 'none';
+    showNotification('Logged out successfully', 'info');
+}
+
+// ===========================
+// MODAL MANAGEMENT
+// ===========================
+
+function openModal(modalId) {
+    document.getElementById(modalId).classList.add('active');
+}
+
+function closeModal(modalId) {
+    document.getElementById(modalId).classList.remove('active');
+}
+
+// Close modal when clicking outside
+document.addEventListener('click', function(e) {
+    if (e.target.classList.contains('modal')) {
+        e.target.classList.remove('active');
+    }
+});
+
+// ===========================
+// NAVIGATION & DASHBOARD
+// ===========================
+
+function showDashboard() {
+    document.getElementById('loginModal').classList.remove('active');
+    document.getElementById('mainDashboard').style.display = 'flex';
+    
+    initializeNavigation();
+    loadDashboard();
+    addNotification('Welcome back, ' + currentUser.firstName + '!', 'success');
+}
+
+function initializeNavigation() {
+    const navMenu = document.getElementById('navMenu');
+    navMenu.innerHTML = '';
+
+    const commonNav = [
+        { icon: 'fa-chart-line', label: 'Dashboard', action: () => showPage('dashboardPage'), id: 'dashboard' }
+    ];
+
+    const adminStaffNav = [
+        { icon: 'fa-users', label: 'Borrower Management', action: () => showPage('borrowerManagementPage'), id: 'borrowers' },
+        { icon: 'fa-file-alt', label: 'Loan Applications', action: () => showPage('loanApplicationPage'), id: 'applications' },
+        { icon: 'fa-check-circle', label: 'Loan Approval', action: () => showPage('loanApprovalPage'), id: 'approval' },
+        { icon: 'fa-credit-card', label: 'Disbursement', action: () => showPage('loanDisbursementPage'), id: 'disbursement' },
+        { icon: 'fa-history', label: 'Repayment Management', action: () => showPage('repaymentPage'), id: 'repayment' },
+        { icon: 'fa-piggy-bank', label: 'Savings Management', action: () => showPage('savingsPage'), id: 'savings' },
+        { icon: 'fa-percent', label: 'Interest Management', action: () => showPage('interestPage'), id: 'interest' },
+        { icon: 'fa-exclamation-triangle', label: 'Penalties', action: () => showPage('penaltyPage'), id: 'penalty' },
+        { icon: 'fa-handshake', label: 'Guarantors', action: () => showPage('guarantorPage'), id: 'guarantors' },
+        { icon: 'fa-file-pdf', label: 'Reports', action: () => showPage('reportsPage'), id: 'reports' },
+        { icon: 'fa-calculator', label: 'Accounting', action: () => showPage('accountingPage'), id: 'accounting' },
+        { icon: 'fa-cog', label: 'Settings', action: () => showPage('settingsPage'), id: 'settings' }
+    ];
+
+    const nav = userRole === 'borrower' ? commonNav : [...commonNav, ...adminStaffNav];
+
+    nav.forEach(item => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.innerHTML = `<i class="fas ${item.icon}"></i><span>${item.label}</span>`;
+        a.onclick = (e) => {
+            e.preventDefault();
+            item.action();
+            setActiveNav(item.id);
+        };
+        a.id = item.id + '-nav';
+        li.appendChild(a);
+        navMenu.appendChild(li);
+    });
+
+    setActiveNav('dashboard');
+}
+
+function setActiveNav(id) {
+    document.querySelectorAll('.nav-menu a').forEach(a => a.classList.remove('active'));
+    const activeLink = document.getElementById(id + '-nav');
+    if (activeLink) {
+        activeLink.classList.add('active');
+    }
+}
+
+function showPage(pageId) {
+    document.querySelectorAll('.page-section').forEach(page => {
+        page.classList.remove('active');
+    });
+    
+    const page = document.getElementById(pageId);
+    if (page) {
+        page.classList.add('active');
+        
+        // Load page-specific data
+        if (pageId === 'dashboardPage') {
+            loadDashboard();
+        } else if (pageId === 'borrowerManagementPage') {
+            loadBorrowers();
+        } else if (pageId === 'loanApplicationPage') {
+            loadLoanApplications();
+        } else if (pageId === 'loanApprovalPage') {
+            loadLoanApprovals();
+        } else if (pageId === 'loanDisbursementPage') {
+            loadDisbursements();
+        } else if (pageId === 'repaymentPage') {
+            loadRepayments();
+        } else if (pageId === 'savingsPage') {
+            loadSavingsTransactions();
+        } else if (pageId === 'interestPage') {
+            loadInterestData();
+        } else if (pageId === 'penaltyPage') {
+            loadPenaltyData();
+        } else if (pageId === 'guarantorPage') {
+            loadGuarantors();
+        } else if (pageId === 'accountingPage') {
+            loadAccountingData();
+        } else if (pageId === 'profilePage') {
+            loadProfile();
+        }
+    }
+}
+
+function loadDashboard() {
+    if (userRole === 'borrower') {
+        showBorrowerDashboard();
+    } else {
+        showAdminDashboard();
+    }
+}
+
+function showAdminDashboard() {
+    document.getElementById('adminDashboard').style.display = 'block';
+    document.getElementById('borrowerDashboard').style.display = 'none';
+
+    // Calculate statistics
+    const totalMembers = systemData.borrowers.length;
+    const activeLoans = systemData.loans.filter(l => l.status === 'active').length;
+    const totalSavings = systemData.borrowers.reduce((sum, b) => sum + b.savingsBalance, 0);
+    const totalRepayments = systemData.loans.reduce((sum, l) => sum + l.paidAmount, 0);
+    const totalOutstanding = systemData.loans.reduce((sum, l) => sum + l.outstandingBalance, 0);
+
+    document.getElementById('totalMembers').textContent = totalMembers;
+    document.getElementById('activeLoans').textContent = activeLoans;
+    document.getElementById('totalSavings').textContent = formatCurrency(totalSavings);
+    document.getElementById('totalRepayments').textContent = formatCurrency(totalRepayments);
+    document.getElementById('outstandingBalance').textContent = formatCurrency(totalOutstanding);
+
+    // Load recent transactions
+    loadRecentTransactions();
+
+    // Draw charts
+    drawLoanStatusChart();
+    drawRepaymentsChart();
+}
+
+function showBorrowerDashboard() {
+    document.getElementById('adminDashboard').style.display = 'none';
+    document.getElementById('borrowerDashboard').style.display = 'block';
+
+    const borrower = systemData.borrowers.find(b => b.id === currentUser.id);
+    const memberLoans = systemData.loans.filter(l => l.borrowerId === currentUser.id);
+    const activeLoans = memberLoans.filter(l => l.status === 'active');
+
+    document.getElementById('myLoansCount').textContent = memberLoans.length;
+    document.getElementById('mySavingsBalance').textContent = formatCurrency(borrower.savingsBalance);
+
+    if (activeLoans.length > 0) {
+        const nextPayment = activeLoans[0];
+        document.getElementById('nextPaymentDue').textContent = nextPayment.applicationDate;
+        document.getElementById('amountDue').textContent = formatCurrency(nextPayment.outstandingBalance);
+    }
+
+    // Load borrower loans
+    loadBorrowerLoans();
+}
+function loadBorrowerLoans() {
+    const container = document.getElementById('borrowerLoansContainer');
+    const loans = systemData.loans.filter(l => l.borrowerId === currentUser.id);
+
+    container.innerHTML = '';
+
+    if (loans.length === 0) {
+        container.innerHTML = '<p style="text-align: center; grid-column: 1/-1;">No active loans. Apply for a loan to get started.</p>';
+        return;
+    }
+
+    loans.forEach(loan => {
+        const loanCard = document.createElement('div');
+        loanCard.className = 'loan-card';
+        loanCard.innerHTML = `
+            <h4>Loan #${loan.id}</h4>
+            <div class="loan-detail">
+                <strong>Amount:</strong>
+                <span>${formatCurrency(loan.amount)}</span>
+            </div>
+            <div class="loan-detail">
+                <strong>Paid:</strong>
+                <span>${formatCurrency(loan.paidAmount)}</span>
+            </div>
+        <div class="loan-detail">
+                <strong>Outstanding:</strong>
+                <span>${formatCurrency(loan.outstandingBalance)}</span>
+            </div>
+            <div class="loan-detail">
+                <strong>Status:</strong>
+                <span class="badge badge-${loan.status}">${loan.status.toUpperCase()}</span>
+            </div>
+            <div class="loan-detail">
+                <strong>Interest Rate:</strong>
+                <span>${loan.interestRate}%</span>
+            </div>
+        `;
+        container.appendChild(loanCard);
+    });
+}
+function loadRecentTransactions() {
+    const tbody = document.getElementById('recentTransactionsTable').querySelector('tbody');
+    const transactions = [
+        ...systemData.loans.map(l => ({
+            date: l.applicationDate,
+            member: systemData.borrowers.find(b => b.id === l.borrowerId)?.firstName || 'Unknown',
+            type: 'Loan',
+            amount: l.amount,
+            status: l.status
+        })),
+        ...systemData.savings.map(s => ({
+            date: s.date,
+            member: systemData.borrowers.find(b => b.id === s.borrowerId)?.firstName || 'Unknown',
+            type: s.type,
+            amount: s.amount,
+            status: 'completed'
+        }))
+    ].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 10);
+
+    tbody.innerHTML = '';
+    transactions.forEach(trans => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${trans.date}</td>
+            <td>${trans.member}</td>
+            <td>${trans.type}</td>
+            <td>${formatCurrency(trans.amount)}</td>
+            <td><span class="badge badge-${trans.status}">${trans.status}</span></td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+// ===========================
+// BORROWER MANAGEMENT
+// ===========================
+
+function showAddBorrowerForm() {
+    document.getElementById('borrowerFormTitle').textContent = 'Add New Borrower';
+    document.getElementById('borrowerForm').reset();
+    openModal('borrowerFormModal');
+}
+
+function handleSaveBorrower(e) {
+    e.preventDefault();
+    const firstName = document.getElementById('borrowerFirstName').value;
+    const lastName = document.getElementById('borrowerLastName').value;
+    const email = document.getElementById('borrowerEmail').value;
+    const phone = document.getElementById('borrowerPhone').value;
+    const idNumber = document.getElementById('borrowerIDNumber').value;
+    const dob = document.getElementById('borrowerDOB').value;
+    const address = document.getElementById('borrowerAddress').value;
+
+    if (systemData.borrowers.some(b => b.email === email)) {
+        showNotification('Email already exists', 'warning');
+        return;
+    }
+
+    const newBorrower = {
+        id: 'BR' + Date.now(),
+        firstName,
+        lastName,
+        email,
+        phone,
+        idNumber,
+        dateOfBirth: dob,
+        address,
+        status: 'active',
+        savingsBalance: 0,
+        createdDate: new Date().toISOString().split('T')[0]
+    };
+
+    systemData.borrowers.push(newBorrower);
+    saveSystemData();
+
+    showNotification('Borrower added successfully', 'success');
+    closeModal('borrowerFormModal');
+    document.getElementById('borrowerForm').reset();
+    loadBorrowers();
+}
+
+function loadBorrowers() {
+    const tbody = document.getElementById('borrowerTableBody');
+    tbody.innerHTML = '';
+
+    systemData.borrowers.forEach(borrower => {
+        const tr = document.createElement('tr');
+        const loansCount = systemData.loans.filter(l => l.borrowerId === borrower.id && l.status === 'active').length;
+        
+        tr.innerHTML = `
+        <td>${borrower.id}</td>
+            <td>${borrower.firstName} ${borrower.lastName}</td>
+            <td>${borrower.email}</td>
+            <td>${borrower.phone}</td>
+            <td>${formatCurrency(borrower.savingsBalance)}</td>
+            <td>${loansCount}</td>
+            <td><span class="badge badge-${borrower.status}">${borrower.status}</span></td>
+            <td>
+                <div class="table-actions">
+                    <button class="btn btn-primary" onclick="editBorrower('${borrower.id}')">Edit</button>
+                    <button class="btn btn-secondary" onclick="viewBorrowerProfile('${borrower.id}')">View</button>
+                </div>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+function editBorrower(borrowerId) {
+    const borrower = systemData.borrowers.find(b => b.id === borrowerId);
+    if (!borrower) return;
+
+    document.getElementById('borrowerFormTitle').textContent = 'Edit Borrower';
+    document.getElementById('borrowerFirstName').value = borrower.firstName;
+    document.getElementById('borrowerLastName').value = borrower.lastName;
+    document.getElementById('borrowerEmail').value = borrower.email;
+    document.getElementById('borrowerPhone').value = borrower.phone;
+    document.getElementById('borrowerIDNumber').value = borrower.idNumber;
+    document.getElementById('borrowerDOB').value = borrower.dateOfBirth;
+    document.getElementById('borrowerAddress').value = borrower.address;
+
+    openModal('borrowerFormModal');
+}
+
+function viewBorrowerProfile(borrowerId) {
+    const borrower = systemData.borrowers.find(b => b.id === borrowerId);
+    if (!borrower) return;
+
+    alert(`
+Borrower Profile
+    ================
+Name: ${borrower.firstName} ${borrower.lastName}
+Email: ${borrower.email}
+Phone: ${borrower.phone}
+ID: ${borrower.idNumber}
+DOB: ${borrower.dateOfBirth}
+Address: ${borrower.address}
+Savings: ${formatCurrency(borrower.savingsBalance)}
+Status: ${borrower.status}
+    `);
+}
+
+function filterBorrowers() {
+    const searchValue = document.getElementById('borrowerSearch')?.value.toLowerCase() || '';
+    const filterValue = document.getElementById('borrowerFilter')?.value || '';
+
+    const tbody = document.getElementById('borrowerTableBody');
+    const rows = tbody.querySelectorAll('tr');
+
+    rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        const statusCell = row.querySelector('td:nth-child(7)');
+        const status = statusCell?.textContent.toLowerCase().trim() || '';
+
+        const matchesSearch = text.includes(searchValue);
+        const matchesFilter = !filterValue || status.includes(filterValue);
+
+        row.style.display = matchesSearch && matchesFilter ? '' : 'none';
+    });
+}
+
+function exportBorrowers() {
+    const csv = convertToCSV(systemData.borrowers);
+    downloadCSV(csv, 'borrowers.csv');
+}
+
+// ===========================
+// LOAN APPLICATIONS
+// ===========================
+
+function showLoanApplicationForm() {
+    document.getElementById('loanApplicationForm').reset();
+    loadBorrowersList();
+    openModal('loanApplicationModal');
+}
+function showLoanApplication() {
+    showPage('loanApplicationPage');
+}
+
+function loadBorrowersList() {
+    const select = document.getElementById('loanBorrower');
+    if (!select) return;
+
+    select.innerHTML = '<option value="">Select Borrower</option>';
+    systemData.borrowers.forEach(borrower => {
+        const option = document.createElement('option');
+        option.value = borrower.id;
+        option.textContent = `${borrower.firstName} ${borrower.lastName} (${borrower.id})`;
+        select.appendChild(option);
+    });
+}
+
+function handleLoanApplication(e) {
+    e.preventDefault();
+    const borrowerId = document.getElementById('loanBorrower').value;
+    const amount = parseFloat(document.getElementById('loanAmount').value);
+    const term = parseInt(document.getElementById('loanTerm').value);
+    const interestRate = parseFloat(document.getElementById('loanInterestRate').value);
+    const purpose = document.getElementById('loanPurpose').value;
+    const description = document.getElementById('loanDescription').value;
+
+    const newLoan = {
+        id: 'LN' + Date.now(),
+        borrowerId,
+        amount,
+        term,
+        interestRate,
+        purpose,
+        description,
+        status: userRole === 'borrower' ? 'pending' : 'approved',
+        applicationDate: new Date().toISOString().split('T')[0],
+        approvalDate: userRole === 'borrower' ? null : new Date().toISOString().split('T')[0],
+        disbursementDate: null,
+        paidAmount: 0,
+        outstandingBalance: amount
+    };
+    // Add guarantor if provided
+    const guarantorFirstName = document.getElementById('guarantorFirstName').value;
+    if (guarantorFirstName) {
+        const newGuarantor = {
+            id: 'GU' + Date.now(),
+            loanId: newLoan.id,
+            firstName: guarantorFirstName,
+            lastName: document.getElementById('guarantorLastName').value,
+            phone: document.getElementById('guarantorPhone').value,
+            relationship: document.getElementById('guarantorRelationship').value,
+            contactInfo: document.getElementById('guarantorContactInfo').value,
+            status: 'active'
+        };
+        systemData.guarantors.push(newGuarantor);
+    }
+
+    systemData.loans.push(newLoan);
+    saveSystemData();
+
+    showNotification('Loan application submitted successfully', 'success');
+    closeModal('loanApplicationModal');
+    loadLoanApplications();
+    // Notify user
+    addNotification('New loan application received', 'info');
+}
+
+function loadLoanApplications() {
+    const tbody = document.getElementById('loanApplicationTableBody');
+    tbody.innerHTML = '';
+
+    let loans = systemData.loans;
+    if (userRole === 'borrower') {
+        loans = loans.filter(l => l.borrowerId === currentUser.id);
+    }
+
+    loans.forEach(loan => {
+        const borrower = systemData.borrowers.find(b => b.id === loan.borrowerId);
+        const tr = document.createElement('tr');
+        
+        tr.innerHTML = `
+            <td>${loan.id}</td>
+            <td>${borrower?.firstName} ${borrower?.lastName}</td>
+            <td>${formatCurrency(loan.amount)}</td>
+            <td>${loan.term}</td>
+            <td>${loan.purpose}</td>
+            <td><span class="badge badge-${loan.status}">${loan.status}</span></td>
+            <td>${loan.applicationDate}</td>
+            <td>
+                <div class="table-actions">
+                    <button class="btn btn-primary" onclick="viewLoanApplication('${loan.id}')">View</button>
+                    ${userRole !== 'borrower' && loan.status === 'pending' ? 
+                        `<button class="btn btn-success" onclick="approveLoan('${loan.id}')">Approve</button>` : ''}
+                </div>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+function viewLoanApplication(loanId) {
+    const loan = systemData.loans.find(l => l.id === loanId);
+    if (!loan) return;
+
+    const borrower = systemData.borrowers.find(b => b.id === loan.borrowerId);
+    alert(`
+Loan Application Details
+========================
+Loan ID: ${loan.id}
+Borrower: ${borrower?.firstName} ${borrower?.lastName}
+Amount: ${formatCurrency(loan.amount)}
+Term: ${loan.term} months
+Interest Rate: ${loan.interestRate}%
+Purpose: ${loan.purpose}
+Status: ${loan.status}
+Applied Date: ${loan.applicationDate}
+    `);
+}
+
+function approveLoan(loanId) {
+    const loan = systemData.loans.find(l => l.id === loanId);
+    if (!loan) return;
+
+    loan.status = 'approved';
+    loan.approvalDate = new Date().toISOString().split('T')[0];
+    saveSystemData();
+
+    showNotification('Loan approved successfully', 'success');
+    loadLoanApplications();
+}
+function filterLoanApplications() {
+    const filterValue = document.getElementById('loanApplicationStatusFilter')?.value || '';
+    const tbody = document.getElementById('loanApplicationTableBody');
+    const rows = tbody.querySelectorAll('tr');
+
+    rows.forEach(row => {
+        const statusCell = row.querySelector('td:nth-child(6)');
+        const status = statusCell?.textContent.toLowerCase().trim() || '';
+
+        row.style.display = !filterValue || status.includes(filterValue) ? '' : 'none';
+    });
+}
+
+function loadLoanApprovals() {
+    const container = document.getElementById('loanApprovalForm');
+    const pendingLoans = systemData.loans.filter(l => l.status === 'pending');
+
+    container.innerHTML = '';
+
+    if (pendingLoans.length === 0) {
+        container.innerHTML = '<p style="text-align: center;">No pending applications for approval</p>';
+        return;
+    }
+    pendingLoans.forEach(loan => {
+        const borrower = systemData.borrowers.find(b => b.id === loan.borrowerId);
+        const div = document.createElement('div');
+        div.className = 'settings-card';
+        div.style.marginBottom = '20px';
+        div.innerHTML = `
+            <h3>Loan Application #${loan.id}</h3>
+            <p><strong>Borrower:</strong> ${borrower?.firstName} ${borrower?.lastName}</p>
+            <p><strong>Amount:</strong> ${formatCurrency(loan.amount)}</p>
+            <p><strong>Term:</strong> ${loan.term} months</p>
+            <p><strong>Interest Rate:</strong> ${loan.interestRate}%</p>
+            <p><strong>Purpose:</strong> ${loan.purpose}</p>
+            <form onsubmit="handleApprovalDecision(event, '${loan.id}')">
+                <div class="form-group">
+                    <label>Approval Decision *</label>
+                    <select name="decision" required>
+                        <option value="approved">Approve</option>
+                        <option value="rejected">Reject</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Comments</label>
+                    <textarea name="comments" rows="3"></textarea>
+                </div>
+    <div class="form-group">
+                    <label>Comments</label>
+                    <textarea name="comments" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Decision</button>
+            </form>
+        `;
+        container.appendChild(div);
+    });
+}
+
+function handleApprovalDecision(e, loanId) {
+    e.preventDefault();
+    const form = e.target;
+    const decision = form.querySelector('select').value;
+
+    const loan = systemData.loans.find(l => l.id === loanId);
+    if (!loan) return;
+
+    loan.status = decision;
+    loan.approvalDate = new Date().toISOString().split('T')[0];
+    saveSystemData();
+
+    showNotification(`Loan ${decision}`, 'success');
+    loadLoanApprovals();
+    }
+    // ===========================
+// LOAN DISBURSEMENT
+// ===========================
+
+function loadDisbursements() {
+    const tbody = document.getElementById('disbursementTableBody');
+    tbody.innerHTML = '';
+
+    const approvedLoans = systemData.loans.filter(l => l.status === 'approved' && !l.disbursementDate);
+
+    approvedLoans.forEach(loan => {
+        const borrower = systemData.borrowers.find(b => b.id === loan.borrowerId);
+        const tr = document.createElement('tr');
+        
+        tr.innerHTML = `
+            <td>${loan.id}</td>
+            <td>${borrower?.firstName} ${borrower?.lastName}</td>
+            <td>${formatCurrency(loan.amount)}</td>
+            <td><span class="badge badge-pending">Pending</span></td>
+            <td>${loan.approvalDate}</td>
+            <td>
+                <button class="btn btn-primary" onclick="recordDisbursement('${loan.id}')">Disburse</button>
+            </td>
+        `;
+    tbody.appendChild(tr);
+    });
+}
+
+function recordDisbursement(loanId) {
+    const loan = systemData.loans.find(l => l.id === loanId);
+    if (!loan) return;
+
+    document.getElementById('disbursementLoan').value = loan.id;
+    document.getElementById('disbursementLoanID').value = loan.id;
+    document.getElementById('disbursementAmount').value = loan.amount;
+    document.getElementById('disbursementDate').value = new Date().toISOString().split('T')[0];
+
+    openModal('disbursementModal');
+}
+
+function handleRecordDisbursement(e) {
+    e.preventDefault();
+
+    const loanId = document.getElementById('disbursementLoanID').value;
+    const amount = parseFloat(document.getElementById('disbursementAmount').value);
+    const date = document.getElementById('disbursementDate').value;
+    const method = document.getElementById('disbursementMethod').value;
+
+    const loan = systemData.loans.find(l => l.id === loanId);
+    if (!loan) return;
+
+    loan.disbursementDate = date;
+    loan.status = 'disbursed';
+    
+    saveSystemData();
+
+    showNotification('Disbursement recorded successfully', 'success');
+    closeModal('disbursementModal');
+    loadDisbursements();
+    addNotification(`Loan ${loanId} disbursed to borrower`, 'success');
+}
+
+// ===========================
+// REPAYMENT MANAGEMENT
+// ===========================
+
+function showRecordRepaymentForm() {
+    document.getElementById('repaymentForm').reset();
+    loadLoansForRepayment();
+    openModal('repaymentModal');
+}
+    function showMakePayment() {
+    showRecordRepaymentForm();
+}
+
+function loadLoansForRepayment() {
+    const select = document.getElementById('repaymentLoan');
+    if (!select) return;
+
+    select.innerHTML = '<option value="">Select Loan</option>';
+    
+    let loans = systemData.loans.filter(l => l.status === 'active' || l.status === 'disbursed');
+    
+    if (userRole === 'borrower') {
+        loans = loans.filter(l => l.borrowerId === currentUser.id);
+    }
+
+    loans.forEach(loan => {
+        const borrower = systemData.borrowers.find(b => b.id === loan.borrowerId);
+        const option = document.createElement('option');
+        option.value = loan.id;
+        option.textContent = `${loan.id} - ${borrower?.firstName} (Outstanding: ${formatCurrency(loan.outstandingBalance)})`;
+        select.appendChild(option);
+    });
+}
+    function loadRepaymentLoanDetails() {
+    const loanId = document.getElementById('repaymentLoan').value;
+    const loan = systemData.loans.find(l => l.id === loanId);
+
+    if (loan) {
+        document.getElementById('loanDetailsContainer').style.display = 'block';
+        document.getElementById('repaymentLoanAmount').textContent = formatCurrency(loan.amount);
+        document.getElementById('repaymentOutstanding').textContent = formatCurrency(loan.outstandingBalance);
+        document.getElementById('repaymentMonthly').textContent = formatCurrency(loan.amount / loan.term);
+    }
+}
+
+function handleRecordRepayment(e) {
+    e.preventDefault();
+
+    const loanId = document.getElementById('repaymentLoan').value;
+    const amount = parseFloat(document.getElementById('repaymentAmount').value);
+    const date = document.getElementById('repaymentDate').value;
+    const method = document.getElementById('repaymentMethod').value;
+    const reference = document.getElementById('repaymentReference').value;
+    const notes = document.getElementById('repaymentNotes').value;
+
+    const loan = systemData.loans.find(l => l.id === loanId);
+    if (!loan) return;
+    loan.paidAmount += amount;
+    loan.outstandingBalance = Math.max(0, loan.outstandingBalance - amount);
+
+    if (loan.outstandingBalance === 0) {
+        loan.status = 'completed';
+    }
+
+    const repayment = {
+        id: 'REP' + Date.now(),
+        loanId,
+        amount,
+        date,
+        method,
+        reference,
+        notes,
+        status: 'completed'
+    };
+
+    systemData.repayments.push(repayment);
+    saveSystemData();
+    showNotification('Repayment recorded successfully', 'success');
+    closeModal('repaymentModal');
+    loadRepayments();
+    addNotification(`Payment of ${formatCurrency(amount)} received for loan ${loanId}`, 'success');
+}
+
+function loadRepayments() {
+    const tbody = document.getElementById('repaymentTableBody');
+    tbody.innerHTML = '';
+
+    let loans = systemData.loans;
+    if (userRole === 'borrower') {
+        loans = loans.filter(l => l.borrowerId === currentUser.id);
+    }
+
+    loans.forEach(loan => {
+        const borrower = systemData.borrowers.find(b => b.id === loan.borrowerId);
+        const tr = document.createElement('tr');
+        
+        let status = 'pending';
+        if (loan.outstandingBalance === 0) status = 'paid';
+        else if (loan.paidAmount > 0) status = 'partial';
+
+        tr.innerHTML = `
+            <td>${loan.id}</td>
+            <td>${borrower?.firstName} ${borrower?.lastName}</td>
+            <td>${formatCurrency(loan.amount)}</td>
+            <td>${formatCurrency(loan.paidAmount)}</td>
+            <td>${formatCurrency(loan.outstandingBalance)}</td>
+            <td><span class="badge badge-${status}">${status.toUpperCase()}</span></td>
+            <td>
+                <div class="table-actions">
+                    <button class="btn btn-primary" onclick="recordRepaymentForLoan('${loan.id}')">Pay</button>
+                </div>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+function recordRepaymentForLoan(loanId) {
+    document.getElementById('repaymentLoan').value = loanId;
+    loadRepaymentLoanDetails();
+    openModal('repaymentModal');
+}
+
+function filterRepayments() {
+    const searchValue = document.getElementById('repaymentSearch')?.value.toLowerCase() || '';
+    const tbody = document.getElementById('repaymentTableBody');
+    const rows = tbody.querySelectorAll('tr');
+
+    rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(searchValue) ? '' : 'none';
+    });
+}
+
+// ===========================
+// SAVINGS MANAGEMENT
+// ===========================
+
+function showSavingsDeposit() {
+    showRecordSavingsForm('deposit');
+}
+function showSavingsWithdrawal() {
+    showRecordSavingsForm('withdrawal');
+}
+
+function showRecordSavingsForm(type) {
+    document.getElementById('savingsType').value = type;
+    document.getElementById('savingsModalTitle').textContent = type === 'deposit' ? 'Record Deposit' : 'Record Withdrawal';
+    document.getElementById('savingsForm').reset();
+    loadMembersForSavings();
+    openModal('savingsModal');
+}
+
+function loadMembersForSavings() {
+    const select = document.getElementById('savingsMember');
+    if (!select) return;
+
+    select.innerHTML = '<option value="">Select Member</option>';
+    
+    let members = systemData.borrowers;
+    if (userRole === 'borrower') {
+        members = members.filter(b => b.id === currentUser.id);
+    }
+    members.forEach(borrower => {
+        const option = document.createElement('option');
+        option.value = borrower.id;
+        option.textContent = `${borrower.firstName} ${borrower.lastName} (${borrower.id})`;
+        select.appendChild(option);
+    });
+}
+
+function loadSavingsBalance() {
+    const memberId = document.getElementById('savingsMember').value;
+    const borrower = systemData.borrowers.find(b => b.id === memberId);
+
+    if (borrower) {
+        document.getElementById('savingsBalanceContainer').style.display = 'block';
+        document.getElementById('savingsBalance').textContent = formatCurrency(borrower.savingsBalance);
+    }
+}
+
+function handleRecordSavings(e) {
+    e.preventDefault();
+const memberId = document.getElementById('savingsMember').value;
+    const type = document.getElementById('savingsType').value;
+    const amount = parseFloat(document.getElementById('savingsAmount').value);
+    const date = document.getElementById('savingsDate').value;
+    const method = document.getElementById('savingsMethod').value;
+    const reference = document.getElementById('savingsReference').value;
+
+    const borrower = systemData.borrowers.find(b => b.id === memberId);
+    if (!borrower) return;
+
+    if (type === 'withdrawal' && borrower.savingsBalance < amount) {
+        showNotification('Insufficient savings balance', 'warning');
+        return;
+    }
+
+    if (type === 'deposit') {
+        borrower.savingsBalance += amount;
+    } else {
+        borrower.savingsBalance -= amount;
+    }
+        const savings = {
+        id: 'SAV' + Date.now(),
+        borrowerId: memberId,
+        type,
+        amount,
+        date,
+        method,
+        reference,
+        balance: borrower.savingsBalance,
+        status: 'completed'
+    };
+
+    systemData.savings.push(savings);
+    saveSystemData();
+
+    showNotification(`Savings ${type} recorded successfully`, 'success');
+    closeModal('savingsModal');
+    loadSavingsTransactions();
+    addNotification(`Savings ${type} of ${formatCurrency(amount)} for ${borrower.firstName}`, 'success');
+}
+
+function loadSavingsTransactions() {
+    const tbody = document.getElementById('savingsTableBody');
+    tbody.innerHTML = '';
+    let transactions = systemData.savings;
+    if (userRole === 'borrower') {
+        transactions = transactions.filter(s => s.borrowerId === currentUser.id);
+    }
+
+    transactions.forEach(trans => {
+        const borrower = systemData.borrowers.find(b => b.id === trans.borrowerId);
+        const tr = document.createElement('tr');
+        
+        tr.innerHTML = `
+            <td>${borrower?.firstName} ${borrower?.lastName}</td>
+            <td><span class="badge badge-${trans.type === 'deposit' ? 'success' : 'pending'}">${trans.type.toUpperCase()}</span></td>
+            <td>${formatCurrency(trans.amount)}</td>
+            <td>${formatCurrency(trans.balance)}</td>
+            <td>${trans.date}</td>
+            <td><span class="badge badge-success">${trans.status}</span></td>
+            <td>
+                <button class="btn btn-secondary" onclick="viewSavingsDetails('${trans.id}')">View</button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+function filterSavings() {
+    const searchValue = document.getElementById('savingsSearch')?.value.toLowerCase() || '';
+    const filterValue = document.getElementById('savingsTransactionFilter')?.value || '';
+    const tbody = document.getElementById('savingsTableBody');
+    const rows = tbody.querySelectorAll('tr');
+
+    rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        const typeCell = row.querySelector('td:nth-child(2)');
+        const type = typeCell?.textContent.toLowerCase() || '';
+
+        const matchesSearch = text.includes(searchValue);
+        const matchesFilter = !filterValue || type.includes(filterValue);
+
+        row.style.display = matchesSearch && matchesFilter ? '' : 'none';
+    });
+}
+
+function viewSavingsDetails(savingsId) {
+    const savings = systemData.savings.find(s => s.id === savingsId);
+    const borrower = systemData.borrowers.find(b => b.id === savings?.borrowerId);
+
+    alert(`
+Savings Transaction Details
+===========================
+    ID: ${savings?.id}
+Member: ${borrower?.firstName} ${borrower?.lastName}
+Type: ${savings?.type}
+Amount: ${formatCurrency(savings?.amount)}
+Date: ${savings?.date}
+Balance: ${formatCurrency(savings?.balance)}
+    `);
+}
+
+// ===========================
+// INTEREST MANAGEMENT
+// ===========================
+
+function loadInterestData() {
+    // Load current settings
+    document.getElementById('interestType').value = systemData.settings.interestType;
+    document.getElementById('interestRate').value = systemData.settings.interestRate;
+
+    const tbody = document.getElementById('interestTableBody');
+    tbody.innerHTML = '';
+    systemData.loans.forEach(loan => {
+        const borrower = systemData.borrowers.find(b => b.id === loan.borrowerId);
+        const interestAmount = calculateInterest(loan.amount, loan.interestRate, loan.term, systemData.settings.interestType);
+        
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${borrower?.firstName} ${borrower?.lastName}</td>
+            <td>${loan.id}</td>
+            <td>${formatCurrency(loan.amount)}</td>
+            <td>${loan.interestRate}%</td>
+            <td>${formatCurrency(interestAmount)}</td>
+            <td>${loan.term} months</td>
+            <td><span class="badge badge-success">Active</span></td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+function handleInterestConfig(e) {
+    e.preventDefault();
+
+    systemData.settings.interestType = document.getElementById('interestType').value;
+    systemData.settings.interestRate = parseFloat(document.getElementById('interestRate').value);
+
+    saveSystemData();
+    showNotification('Interest configuration updated', 'success');
+    loadInterestData();
+}
+
+function calculateInterest(principal, rate, term, type) {
+    if (type === 'fixed') {
+        return principal * rate / 100;
+    } else {
+        // Reducing balance
+        let interest = 0;
+        let balance = principal;
+        for (let i = 0; i < term; i++) {
+            interest += balance * (rate / 100 / 12);
+            balance -= principal / term;
+        }
+        return interest;
+    }
+}
+// ===========================
+// PENALTY MANAGEMENT
+// ===========================
+
+function loadPenaltyData() {
+    document.getElementById('penaltyType').value = systemData.settings.penaltyType;
+    document.getElementById('penaltyValue').value = systemData.settings.penaltyValue;
+    document.getElementById('daysOverdue').value = systemData.settings.daysOverdue;
+
+    const tbody = document.getElementById('penaltyTableBody');
+    tbody.innerHTML = '';
+
+    systemData.loans.forEach(loan => {
+        const borrower = systemData.borrowers.find(b => b.id === loan.borrowerId);
+        
+        // Calculate days overdue
+        const dueDate = new Date(loan.disbursementDate);
+        dueDate.setMonth(dueDate.getMonth() + loan.term);
+        const today = new Date();
+        const daysOverdue = Math.floor((today - dueDate) / (1000 * 60 * 60 * 24));
+
+        if (daysOverdue > systemData.settings.daysOverdue && loan.outstandingBalance > 0) {
+            let penaltyAmount = 0;
+            if (systemData.settings.penaltyType === 'fixed') {
+                penaltyAmount = systemData.settings.penaltyValue;
+            } else {
+                penaltyAmount = loan.outstandingBalance * (systemData.settings.penaltyValue / 100);
+            }
+
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${borrower?.firstName} ${borrower?.lastName}</td>
+                <td>${loan.id}</td>
+                <td>${formatCurrency(loan.outstandingBalance)}</td>
+                <td>${daysOverdue > 0 ? daysOverdue : 0}</td>
+                <td>${formatCurrency(penaltyAmount)}</td>
+                <td>${new Date().toISOString().split('T')[0]}</td>
+                <td>
+                    <button class="btn btn-primary" onclick="waiverPenalty('${loan.id}')">Waiver</button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        }
+    });
+}
+
+function handlePenaltyConfig(e) {
+    e.preventDefault();
+systemData.settings.penaltyType = document.getElementById('penaltyType').value;
+    systemData.settings.penaltyValue = parseFloat(document.getElementById('penaltyValue').value);
+    systemData.settings.daysOverdue = parseInt(document.getElementById('daysOverdue').value);
+
+    saveSystemData();
+    showNotification('Penalty configuration updated', 'success');
+    loadPenaltyData();
+}
+
+function waiverPenalty(loanId) {
+    showNotification('Penalty waived successfully', 'success');
+}
+
+// ===========================
+// GUARANTOR MANAGEMENT
+// ===========================
+function showAddGuarantorForm() {
+    document.getElementById('guarantorForm').reset();
+    loadLoansForGuarantor();
+    openModal('guarantorModal');
+}
+
+function loadLoansForGuarantor() {
+    const select = document.getElementById('addGuarantorLoan');
+    if (!select) return;
+
+    select.innerHTML = '<option value="">Select Loan</option>';
+    
+    systemData.loans.forEach(loan => {
+        const borrower = systemData.borrowers.find(b => b.id === loan.borrowerId);
+        const option = document.createElement('option');
+        option.value = loan.id;
+        option.textContent = `${loan.id} - ${borrower?.firstName} (${formatCurrency(loan.amount)})`;
+        select.appendChild(option);
+    });
+}
+function handleAddGuarantor(e) {
+    e.preventDefault();
+
+    const firstName = document.getElementById('addGuarantorFirstName').value;
+    const lastName = document.getElementById('addGuarantorLastName').value;
+    const phone = document.getElementById('addGuarantorPhone').value;
+    const email = document.getElementById('addGuarantorEmail').value;
+    const loanId = document.getElementById('addGuarantorLoan').value;
+    const amount = parseFloat(document.getElementById('addGuarantorAmount').value);
+
+    const newGuarantor = {
+        id: 'GU' + Date.now(),
+        firstName,
+        lastName,
+        phone,
+        email,
+        loanId,
+        amount,
+        status: 'active'
+    };
+
+    systemData.guarantors.push(newGuarantor);
+    saveSystemData();
+    showNotification('Guarantor added successfully', 'success');
+    closeModal('guarantorModal');
+    loadGuarantors();
+}
+
+function loadGuarantors() {
+    const tbody = document.getElementById('guarantorTableBody');
+    tbody.innerHTML = '';
+
+    systemData.guarantors.forEach(guarantor => {
+        const loan = systemData.loans.find(l => l.id === guarantor.loanId);
+        const borrower = systemData.borrowers.find(b => b.id === loan?.borrowerId);
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${guarantor.firstName} ${guarantor.lastName}</td>
+            <td>${guarantor.phone}</td>
+            <td>${loan?.id}</td>
+            <td>${borrower?.firstName} ${borrower?.lastName}</td>
+            <td>${formatCurrency(guarantor.amount)}</td>
+            <td><span class="badge badge-active">${guarantor.status}</span></td>
+            <td>
+                <button class="btn btn-secondary" onclick="editGuarantor('${guarantor.id}')">Edit</button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+function filterGuarantors() {
+    const searchValue = document.getElementById('guarantorSearch')?.value.toLowerCase() || '';
+    const tbody = document.getElementById('guarantorTableBody');
+    const rows = tbody.querySelectorAll('tr');
+
+    rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(searchValue) ? '' : 'none';
+    });
+}
+
+function editGuarantor(guarantorId) {
+    const guarantor = systemData.guarantors.find(g => g.id === guarantorId);
+    if (!guarantor) return;
+
+    alert(`
+Guarantor Details
+    Name: ${guarantor.firstName} ${guarantor.lastName}
+Phone: ${guarantor.phone}
+Email: ${guarantor.email}
+Loan ID: ${guarantor.loanId}
+Amount Guaranteed: ${formatCurrency(guarantor.amount)}
+    `);
+}
+
+// ===========================
+// REPORTS
+// ===========================
+
+function generateLoanReport() {
+    let reportHTML = '<h2>Loan Report</h2>';
+    reportHTML += '<table class="table"><thead><tr><th>Loan ID</th><th>Borrower</th><th>Amount</th><th>Term</th><th>Status</th></tr></thead><tbody>';
+
+    systemData.loans.forEach(loan => {
+        const borrower = systemData.borrowers.find(b => b.id === loan.borrowerId);
+        reportHTML += `
+        <tr>
+                <td>${loan.id}</td>
+                <td>${borrower?.firstName} ${borrower?.lastName}</td>
+                <td>${formatCurrency(loan.amount)}</td>
+                <td>${loan.term} months</td>
+                <td>${loan.status}</td>
+            </tr>
+        `;
+    });
+
+    reportHTML += '</tbody></table>';
+    printReport(reportHTML, 'Loan Report');
+}
+
+function generateSavingsReport() {
+    let reportHTML = '<h2>Savings Report</h2>';
+    reportHTML += '<table class="table"><thead><tr><th>Member</th><th>Total Savings</th><th>Last Transaction</th></tr></thead><tbody>';
+
+    systemData.borrowers.forEach(borrower => {
+        const lastSavings = systemData.savings.filter(s => s.borrowerId === borrower.id).slice(-1)[0];
+        reportHTML += `
+        <tr>
+                <td>${borrower.firstName} ${borrower.lastName}</td>
+                <td>${formatCurrency(borrower.savingsBalance)}</td>
+                <td>${lastSavings?.date || 'N/A'}</td>
+            </tr>
+        `;
+    });
+
+    reportHTML += '</tbody></table>';
+    printReport(reportHTML, 'Savings Report');
+}
+
+function generateRepaymentReport() {
+    let reportHTML = '<h2>Repayment Report</h2>';
+    reportHTML += '<table class="table"><thead><tr><th>Loan ID</th><th>Borrower</th><th>Amount Paid</th><th>Outstanding</th><th>Status</th></tr></thead><tbody>';
+
+    systemData.loans.forEach(loan => {
+        const borrower = systemData.borrowers.find(b => b.id === loan.borrowerId);
+        let status = 'Pending';
+        if (loan.outstandingBalance === 0) status = 'Paid';
+        else if (loan.paidAmount > 0) status = 'Partial';
+
+        reportHTML += `
+        <tr>
+                <td>${loan.id}</td>
+                <td>${borrower?.firstName} ${borrower?.lastName}</td>
+                <td>${formatCurrency(loan.paidAmount)}</td>
+                <td>${formatCurrency(loan.outstandingBalance)}</td>
+                <td>${status}</td>
+            </tr>
+        `;
+    });
+
+    reportHTML += '</tbody></table>';
+    printReport(reportHTML, 'Repayment Report');
+}
+function generateDefaultersReport() {
+    let reportHTML = '<h2>Defaulters Report</h2>';
+    reportHTML += '<table class="table"><thead><tr><th>Borrower</th><th>Loan ID</th><th>Outstanding</th><th>Days Overdue</th></tr></thead><tbody>';
+
+    systemData.loans.forEach(loan => {
+        if (loan.outstandingBalance > 0 && (loan.status === 'active' || loan.status === 'disbursed')) {
+            const borrower = systemData.borrowers.find(b => b.id === loan.borrowerId);
+            const dueDate = new Date(loan.disbursementDate);
+            dueDate.setMonth(dueDate.getMonth() + loan.term);
+            const daysOverdue = Math.floor((new Date() - dueDate) / (1000 * 60 * 60 * 24));
+
+            if (daysOverdue > 0) {
+                reportHTML += `
+                    <tr>
+                        <td>${borrower?.firstName} ${borrower?.lastName}</td>
+                        <td>${loan.id}</td>
+                        <td>${formatCurrency(loan.outstandingBalance)}</td>
+                        <td>${daysOverdue}</td>
+                    </tr>
+                `;
+            }
+        }
+    });
+        reportHTML += '</tbody></table>';
+    printReport(reportHTML, 'Defaulters Report');
+}
+
+function generateIncomeReport() {
+    let reportHTML = '<h2>Income Report</h2>';
+    
+    let totalInterestIncome = 0;
+    systemData.loans.forEach(loan => {
+        totalInterestIncome += calculateInterest(loan.amount, loan.interestRate, loan.term, systemData.settings.interestType);
+    });
+
+    reportHTML += `<p><strong>Total Interest Income:</strong> ${formatCurrency(totalInterestIncome)}</p>`;
+    reportHTML += `<p><strong>Total Fees:</strong> ${formatCurrency(0)}</p>`;
+    reportHTML += `<p><strong>Total Income:</strong> ${formatCurrency(totalInterestIncome)}</p>`;
+    
+    printReport(reportHTML, 'Income Report');
+}
+function generateFinancialReport() {
+    let reportHTML = '<h2>Profit & Loss Statement</h2>';
+    
+    const totalIncome = systemData.loans.reduce((sum, l) => sum + (l.paidAmount * 0.15), 0); // 15% interest
+    const totalExpenses = 0;
+    const netProfit = totalIncome - totalExpenses;
+
+    reportHTML += `<p><strong>Total Income:</strong> ${formatCurrency(totalIncome)}</p>`;
+    reportHTML += `<p><strong>Total Expenses:</strong> ${formatCurrency(totalExpenses)}</p>`;
+    reportHTML += `<p><strong>Net Profit:</strong> ${formatCurrency(netProfit)}</p>`;
+    
+    printReport(reportHTML, 'Financial Report');
+}
+function generateMonthlyReport() {
+    let reportHTML = '<h2>Monthly Report</h2>';
+    
+    const currentMonth = new Date().toISOString().substring(0, 7);
+    const monthlyLoans = systemData.loans.filter(l => l.applicationDate.substring(0, 7) === currentMonth);
+    const monthlySavings = systemData.savings.filter(s => s.date.substring(0, 7) === currentMonth);
+
+    reportHTML += `<p><strong>New Loans:</strong> ${monthlyLoans.length}</p>`;
+    reportHTML += `<p><strong>Savings Transactions:</strong> ${monthlySavings.length}</p>`;
+    reportHTML += `<p><strong>Month:</strong> ${currentMonth}</p>`;
+    
+    printReport(reportHTML, 'Monthly Report');
+}
+function generateAnnualReport() {
+    let reportHTML = '<h2>Annual Report</h2>';
+    
+    const currentYear = new Date().getFullYear();
+    const yearLoans = systemData.loans.filter(l => l.applicationDate.substring(0, 4) === currentYear.toString());
+    const yearSavings = systemData.savings.filter(s => s.date.substring(0, 4) === currentYear.toString());
+    
+    const totalSavingsAmount = yearSavings.reduce((sum, s) => sum + (s.type === 'deposit' ? s.amount : -s.amount), 0);
+
+    reportHTML += `<p><strong>Year:</strong> ${currentYear}</p>`;
+    reportHTML += `<p><strong>Total Loans:</strong> ${yearLoans.length}</p>`;
+    reportHTML += `<p><strong>Total Loan Amount:</strong> ${formatCurrency(yearLoans.reduce((sum, l) => sum + l.amount, 0))}</p>`;
+    reportHTML += `<p><strong>Total Savings Transactions:</strong> ${yearSavings.length}</p>`;
+    reportHTML += `<p><strong>Total Savings Amount:</strong> ${formatCurrency(totalSavingsAmount)}</p>`;
+    
+    printReport(reportHTML, 'Annual Report');
+}
+function printReport(html, title) {
+    const printWindow = window.open('', '', 'width=900,height=600');
+    printWindow.document.write(`
+        <html>
+        <head>
+            <title>${title}</title>
+            <link rel="stylesheet" href="styles.css">
+            <style>
+                body { padding: 20px; }
+                h2 { margin-bottom: 20px; }
+            </style>
+        </head>
+        <body>
+            <h1>Mutuya Abdullah Savings & Loan Services</h1>
+            ${html}
+            <hr>
+            <p>Generated on: ${new Date().toLocaleString()}</p>
+        </body>
+        </html>
+    `);
+    printWindow.document.close();
+    printWindow.print();
+}
+// ===========================
+// ACCOUNTING
+// ===========================
+
+function switchAccountingTab(tabName) {
+    document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    document.getElementById(tabName + 'Tab').classList.add('active');
+    event.target.classList.add('active');
+}
+
+function generateCashBook() {
+    const tbody = document.getElementById('cashBookTableBody');
+    tbody.innerHTML = '';
+
+    let balance = 0;
+    const transactions = [];
+systemData.loans.forEach(loan => {
+        transactions.push({
+            date: loan.disbursementDate || loan.applicationDate,
+            description: `Loan Disbursement - ${loan.id}`,
+            debit: loan.amount,
+            credit: 0
+        });
+    });
+
+    systemData.loans.forEach(loan => {
+        if (loan.paidAmount > 0) {
+            transactions.push({
+                date: new Date().toISOString().split('T')[0],
+                description: `Loan Repayment - ${loan.id}`,
+                debit: 0,
+                credit: loan.paidAmount
+            });
+        }
+    });
+transactions.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+    transactions.forEach(trans => {
+        balance += trans.credit - trans.debit;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${trans.date}</td>
+            <td>${trans.description}</td>
+            <td>${trans.debit > 0 ? formatCurrency(trans.debit) : '-'}</td>
+            <td>${trans.credit > 0 ? formatCurrency(trans.credit) : '-'}</td>
+            <td>${formatCurrency(Math.max(0, balance))}</td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+function loadAccountingData() {
+    generateCashBook();
+    
+    // Load transactions
+    const tbody = document.getElementById('transactionsTableBody');
+    tbody.innerHTML = '';
+    
+    // Get all transactions
+    const allTransactions = [
+        ...systemData.loans.map(l => ({
+            date: l.disbursementDate || l.applicationDate,
+            type: 'income',
+            description: `Loan - ${l.id}`,
+            amount: l.amount,
+            category: 'Loans'
+        })),
+        ...systemData.repayments.map(r => ({
+            date: r.date,
+            type: 'income',
+            description: `Repayment - ${r.loanId}`,
+            amount: r.amount,
+            category: 'Repayments'
+        }))
+    ];
+    allTransactions.forEach(trans => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${trans.date}</td>
+            <td><span class="badge badge-${trans.type}">${trans.type.toUpperCase()}</span></td>
+            <td>${trans.description}</td>
+            <td>${formatCurrency(trans.amount)}</td>
+            <td>${trans.category}</td>
+            <td>${currentUser?.firstName}</td>
+        `;
+        tbody.appendChild(tr);
+    });
+
+    // Load P&L Statement
+    const totalIncome = systemData.loans.reduce((sum, l) => sum + (l.paidAmount > 0 ? l.interestRate * l.amount / 100 : 0), 0);
+    document.getElementById('interestIncomeAmount').textContent = formatCurrency(totalIncome);
+    document.getElementById('feesAmount').textContent = formatCurrency(0);
+    document.getElementById('otherIncomeAmount').textContent = formatCurrency(0);
+    document.getElementById('totalIncomeAmount').textContent = formatCurrency(totalIncome);
+    
+    document.getElementById('operationalExpensesAmount').textContent = formatCurrency(0);
+    document.getElementById('administrativeExpensesAmount').textContent = formatCurrency(0);
+    document.getElementById('otherExpensesAmount').textContent = formatCurrency(0);
+    document.getElementById('totalExpensesAmount').textContent = formatCurrency(0);
+    
+    document.getElementById('netProfitAmount').textContent = formatCurrency(totalIncome);
+}
+
+// ===========================
+// SETTINGS & PROFILE
+// ===========================
+
+function switchSettingsTab(tabName) {
+    document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+    });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    document.getElementById(tabName + 'Tab').classList.add('active');
+    event.target.classList.add('active');
+
+    if (tabName === 'users') {
+        loadUsersTable();
+        }
+}
+
+function handleOrganizationSettings(e) {
+    e.preventDefault();
+    showNotification('Organization settings updated', 'success');
+}
+
+function togglePasswordModal() {
+    openModal('changePasswordModal');
+}
+
+function handleChangePassword(e) {
+    e.preventDefault();
+
+    const current = document.getElementById('currentPassword').value;
+    const newPass = document.getElementById('newPasswordInput').value;
+    const confirm = document.getElementById('confirmPasswordInput').value;
+
+    if (newPass !== confirm) {
+        showNotification('Passwords do not match', 'warning');
+        return;
+    }
+    showNotification('Password changed successfully', 'success');
+    closeModal('changePasswordModal');
+    document.getElementById('changePasswordForm').reset();
+}
+
+function showAddUserForm() {
+    document.getElementById('addUserForm').reset();
+    openModal('addUserModal');
+}
+
+function handleAddUser(e) {
+    e.preventDefault();
+
+    const firstName = document.getElementById('addUserFirstName').value;
+    const lastName = document.getElementById('addUserLastName').value;
+    const email = document.getElementById('addUserEmail').value;
+    const role = document.getElementById('addUserRole').value;
+    const password = document.getElementById('addUserPassword').value;
+
+    const newUser = {
+        id: 'USR' + Date.now(),
+        firstName,
+        lastName,
+        email,
+        role,
+        password,
+        status: 'active'
+    };
+
+    systemData.users.push(newUser);
+    saveSystemData();
+
+    showNotification('User added successfully', 'success');
+    closeModal('addUserModal');
+    loadUsersTable();
+}
+
+function loadUsersTable() {
+    const tbody = document.getElementById('usersTableBody');
+    tbody.innerHTML = '';
+    systemData.users.forEach(user => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>${user.email.split('@')[0]}</td>
+            <td>${user.email}</td>
+            <td>${user.role}</td>
+            <td><span class="badge badge-${user.status}">${user.status}</span></td>
+            <td>
+                <button class="btn btn-secondary" onclick="editUser('${user.id}')">Edit</button>
+                <button class="btn btn-danger" onclick="deleteUser('${user.id}')">Delete</button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+function editUser(userId) {
+    showNotification('Edit user functionality', 'info');
+}
+function deleteUser(userId) {
+    if (confirm('Are you sure you want to delete this user?')) {
+        systemData.users = systemData.users.filter(u => u.id !== userId);
+        saveSystemData();
+        showNotification('User deleted', 'success');
+        loadUsersTable();
+    }
+}
+
+function showProfile() {
+    showPage('profilePage');
+}
+
+function loadProfile() {
+    const user = currentUser;
+    document.getElementById('profileName').textContent = `${user.firstName} ${user.lastName}`;
+    document.getElementById('profileEmail').textContent = user.email;
+    document.getElementById('profileRole').textContent = user.role;
+    
+    document.getElementById('profileFirstName').value = user.firstName;
+    document.getElementById('profileLastName').value = user.lastName;
+    document.getElementById('profileEmailEdit').value = user.email;
+}
+function handleProfileUpdate(e) {
+    e.preventDefault();
+
+    currentUser.firstName = document.getElementById('profileFirstName').value;
+    currentUser.lastName = document.getElementById('profileLastName').value;
+    currentUser.email = document.getElementById('profileEmailEdit').value;
+
+    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+    saveSystemData();
+
+    showNotification('Profile updated successfully', 'success');
+    loadProfile();
+}
+
+function showSettings() {
+    showPage('settingsPage');
+}
+
+// ===========================
+// SIDEBAR & UI
+// ===========================
+
+function toggleSidebar() {
+    document.querySelector('.sidebar').classList.toggle('collapsed');
+}
+function toggleProfileMenu() {
+    document.getElementById('profileDropdown').classList.toggle('active');
+}
+
+function toggleNotifications() {
+    document.getElementById('notificationPanel').classList.toggle('active');
+}
+
+// ===========================
+// NOTIFICATIONS
+// ===========================
+
+function addNotification(message, type = 'info') {
+    const notificationList = document.getElementById('notificationList');
+    const notificationItem = document.createElement('div');
+    notificationItem.className = 'notification-item';
+
+    const iconClass = {
+        'success': 'fa-check-circle success',
+        'warning': 'fa-exclamation-circle warning',
+        'error': 'fa-times-circle error',
+        'info': 'fa-info-circle info'
+    };
+    notificationItem.innerHTML = `
+        <div class="notification-icon ${type}">
+            <i class="fas ${iconClass[type]}"></i>
+        </div>
+        <div class="notification-content">
+            <h4>${type.toUpperCase()}</h4>
+            <p>${message}</p>
+        </div>
+    `;
+
+    notificationList.insertBefore(notificationItem, notificationList.firstChild);
+
+    // Update badge
+    const currentCount = parseInt(document.getElementById('notificationBadge').textContent) || 0;
+    document.getElementById('notificationBadge').textContent = currentCount + 1;
+}
+
+function showNotification(message, type = 'info') {
+    // Simple notification system
+    console.log(`[${type.toUpperCase()}] ${message}`);
+    addNotification(message, type);
+}
+// ===========================
+// CHARTS
+// ===========================
+
+function drawLoanStatusChart() {
+    const ctx = document.getElementById('loanStatusChart');
+    if (!ctx) return;
+
+    const statuses = {
+        'pending': systemData.loans.filter(l => l.status === 'pending').length,
+        'approved': systemData.loans.filter(l => l.status === 'approved').length,
+        'disbursed': systemData.loans.filter(l => l.status === 'disbursed').length,
+        'active': systemData.loans.filter(l => l.status === 'active').length,
+        'completed': systemData.loans.filter(l => l.status === 'completed').length
+    };
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: Object.keys(statuses),
+            datasets: [{
+                data: Object.values(statuses),
+                backgroundColor: [
+                    '#fa709a',
+                    '#4facfe',
+                    '#43e97b',
+                    '#667eea',
+                    '#764ba2'
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true
+        }
+    });
+}
+function drawRepaymentsChart() {
+    const ctx = document.getElementById('repaymentsChart');
+    if (!ctx) return;
+
+    const months = [];
+    const repaymentData = [];
+
+    for (let i = 11; i >= 0; i--) {
+        const date = new Date();
+        date.setMonth(date.getMonth() - i);
+        const monthStr = date.toISOString().substring(0, 7);
+        months.push(monthStr);
+
+        const monthRepayments = systemData.repayments.filter(r => r.date.substring(0, 7) === monthStr);
+        const total = monthRepayments.reduce((sum, r) => sum + r.amount, 0);
+        repaymentData.push(total);
+    }
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: months,
+            datasets: [{
+                label: 'Repayments',
+                data: repaymentData,
+                borderColor: '#667eea',
+                backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                tension: 0.4,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+}
+// ===========================
+// UTILITY FUNCTIONS
+// ===========================
+
+function formatCurrency(amount) {
+    return new Intl.NumberFormat('en-KE', {
+        style: 'currency',
+        currency: 'KES'
+    }).format(amount);
+}
+
+function convertToCSV(data) {
+    if (!data || data.length === 0) return '';
+
+    const headers = Object.keys(data[0]);
+    const csv = [headers.join(',')];
+
+    data.forEach(item => {
+        const values = headers.map(header => {
+            const value = item[header];
+            return typeof value === 'string' && value.includes(',') ? `"${value}"` : value;
+        });
+        csv.push(values.join(','));
+    });
+    return csv.join('\n');
+}
+
+function downloadCSV(csv, filename) {
+    const link = document.createElement('a');
+    const blob = new Blob([csv], { type: 'text/csv' });
+    link.href = URL.createObjectURL(blob);
+    link.download = filename;
+    link.click();
+}
+
+function exportDashboard() {
+    generateMonthlyReport();
+}
+
+function printDashboard() {
+    window.print();
+}
+// ===========================
+// GLOBAL CLICK HANDLER
+// ===========================
+
+document.addEventListener('click', function(e) {
+    // Close profile menu if clicking outside
+    const profileMenu = document.querySelector('.profile-menu');
+    if (profileMenu && !profileMenu.contains(e.target)) {
+        document.getElementById('profileDropdown').classList.remove('active');
+    }
+});
+
+// ===========================
+// KEYBOARD SHORTCUTS
+// ===========================
+
+document.addEventListener('keydown', function(e) {
+    // ESC to close modals
+    if (e.key === 'Escape') {
+        document.querySelectorAll('.modal.active').forEach(modal => {
+            modal.classList.remove('active');
+        });
+    }
+    // Ctrl+L to logout
+    if (e.ctrlKey && e.key === 'l') {
+        e.preventDefault();
+        logout();
+    }
+});
+
+// ===========================
+// RESPONSIVE FUNCTIONS
+// ===========================
+
+function checkResponsive() {
+    if (window.innerWidth <= 768) {
+        document.querySelector('.sidebar').classList.add('collapsed');
+    }
+}
+
+window.addEventListener('resize', checkResponsive);
+checkResponsive();
+// ===========================
+// PAGE INITIALIZATION
+// ===========================
+
+console.log('Loan Management System loaded successfully!');
+
+</script>
+   
